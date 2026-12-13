@@ -36,11 +36,13 @@ services:
       METRICS_HOST: 0.0.0.0
       METRICS_PORT: '9464'
   codex:
-    image: ${CODEX_IMAGE:-local/codex:727283cea5ba30e8cf8bbac6b68a03a4d91cf1b7-r1}
+    image: ${CODEX_IMAGE:-local/codex:npm-0.177.4-r1}
     pull_policy: never
     build:
       context: ./codex
       args:
+        CODEX_INSTALL_MODE: ${CODEX_INSTALL_MODE:-npm}
+        CODEX_NPM_VERSION: ${CODEX_NPM_VERSION:-0.177.4}
         CODEX_REVISION: ${CODEX_REVISION:-727283cea5ba30e8cf8bbac6b68a03a4d91cf1b7}
     init: true
     restart: unless-stopped
