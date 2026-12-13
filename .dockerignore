@@ -27,4 +27,4 @@ docker/supabase/data
 /docker/codex
 
 # Локальный Codex-программист и его состояние.
-/codex
+/.codex

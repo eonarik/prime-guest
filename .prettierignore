@@ -24,4 +24,4 @@ generated
 /docker/codex/home
 /docker/codex/bin
 
-/codex
+/.codex

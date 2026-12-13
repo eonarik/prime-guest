@@ -21,4 +21,4 @@ docker/monitoring/alertmanager/generated.json
 !docker/.env.example
 
 # Локальный Codex-программист и его состояние.
-/codex
+/.codex
