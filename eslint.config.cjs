@@ -20,6 +20,7 @@ module.exports = [
       'docker/codex/bin/**',
       'storage/**',
       'uploads/**',
+      'shared/**',
       'project/**',
       '**/generated/**',
       'node_modules/**',
