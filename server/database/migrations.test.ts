@@ -55,6 +55,7 @@ it('adopts an existing SQLite database without recreating its tables or losing r
       { name: '20261108000000_initial.mjs' },
       { name: '20261115000000_call_rooms.mjs' },
       { name: '20261202000000_access_tokens.mjs' },
+      { name: '20261215000000_call_sessions.mjs' },
     ])
     expect((await migrateDatabase(db))[1]).toEqual([])
     expect(await db('User').select('id')).toEqual([{ id: 'existing' }])

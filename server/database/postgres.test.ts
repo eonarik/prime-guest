@@ -192,6 +192,7 @@ it.skipIf(!process.env.TEST_DATABASE_URL)(
           '20261108000000_initial.mjs',
           '20261115000000_call_rooms.mjs',
           '20261202000000_access_tokens.mjs',
+          '20261215000000_call_sessions.mjs',
         ],
       )
       expect(await admin.schema.hasTable('knex_migrations')).toBe(

@@ -27,7 +27,7 @@ const dev = process.env.NODE_ENV === 'development'
 
 let stopGraphql: (() => Promise<void>) | null = null
 let vite: ViteDevServer | null = null
-let stopCalls: (() => void) | null = null
+let stopCalls: (() => Promise<void>) | null = null
 let stopping = false
 let metricsServer: ReturnType<typeof startMetricsServer> = null
 
@@ -45,7 +45,7 @@ function setupShutdown(server: ReturnType<typeof createServer>) {
 
     try {
       metricsServer?.close()
-      stopCalls?.()
+      await stopCalls?.()
 
       if (stopGraphql) {
         await stopGraphql()
