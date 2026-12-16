@@ -50,6 +50,8 @@ The `/admin-panel/chat/messages` and `/admin-panel/chat/dialogues` administratio
 - `chatMessage(chatDialogueId, messageId)` returns one message.
 - `chatMessages(chatDialogueId, token)` returns dialogue messages.
 
+Both indexes accept `where`, `orderBy`, `skip`, and `take`; their counts are returned by `chatMessageIndexesCount` and `chatDialoguesCount`. Ordering by `createdAt` for message indexes follows insertion order (`sequence`), because message timestamps live in the JSON payload. The administration pages request newest-first pages explicitly.
+
 The first three queries require `currentUser.sudo === true`. Owners can read their history using a signed token in the `token` argument or `access-token` header. Administrators see all roles; token owners see only user/assistant messages. This includes diagnostic content in unsuccessful assistant messages: there is no separate public error projection yet.
 
 ## Tools and skills

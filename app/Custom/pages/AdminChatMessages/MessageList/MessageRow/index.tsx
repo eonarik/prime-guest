@@ -8,7 +8,10 @@ type MessageRowProps = { entry: Entry }
 
 export const MessageRow: React.FC<MessageRowProps> = ({ entry }) => {
   const { data, loading, error } = useChatMessageQuery({
-    variables: { chatDialogueId: entry.chatDialogueId, messageId: entry.id },
+    variables: {
+      chatDialogueId: entry.chatDialogueId,
+      messageId: entry.messageId,
+    },
     fetchPolicy: 'network-only',
   })
 
