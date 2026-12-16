@@ -1,4 +1,5 @@
 import { LlmClient } from '../../llm/client'
+import type { Knex } from 'knex'
 import type { Message, StoredMessage } from '../storage'
 import { buildSystemMessage } from '../systemMessage'
 import { ToolRegistry } from '../tools/registry'
@@ -24,6 +25,7 @@ export interface AgentConfig {
 
 export interface AgentContext<S extends AgentStorage = AgentStorage> {
   storage: S
+  db?: Knex
   chatDialogueId: string
   userId?: string
   authorization?: string

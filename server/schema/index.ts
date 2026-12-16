@@ -10,6 +10,7 @@ import './types/files'
 import './types/imageGeneration'
 import './types/ChatMessage'
 import './types/ChatDialogue'
+import './types/PrimeGuest'
 
 import './types/Transaction'
 import './types/Balance'

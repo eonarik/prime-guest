@@ -6,6 +6,8 @@ import { createChatMessages } from './messages'
 import { parsePageUrl } from './pageContext'
 import { ChatAgent } from './agent/ChatAgent'
 import { createAgentContext } from './agent/context'
+import { loadBusinessProfile } from './primeGuest/profile'
+import { buildSystemMessage } from './systemMessage'
 import { createChatResponse } from './http/response'
 
 type setupChatProps = {
@@ -53,7 +55,8 @@ export const setupChat = ({
       res.on('close', disconnect)
       const delivery = createChatResponse(res, stream, controller.signal)
       try {
-        const { currentUser } = await createContext(req, storage.database)
+        const { currentUser, db } = await createContext(req, storage.database)
+        const businessProfile = await loadBusinessProfile(db)
         const context = createAgentContext({
           userId: currentUser?.id,
           storage,
@@ -61,6 +64,10 @@ export const setupChat = ({
           authorization: req.headers.authorization,
           signal: controller.signal,
           endpoint: `http://127.0.0.1:${req.socket.localPort}/api`,
+          db,
+          config: {
+            systemMessage: buildSystemMessage(undefined, businessProfile),
+          },
           receive: (message, context) =>
             chatMessages.receive(context.chatDialogueId, message, origin),
         })

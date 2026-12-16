@@ -1,0 +1,123 @@
+query primeGuestLeads(
+  $where: LeadWhereInput
+  $orderBy: LeadOrderByInput
+  $skip: Int
+  $take: Int
+) {
+  leads(where: $where, orderBy: $orderBy, skip: $skip, take: $take) {
+    ...PrimeGuestLeadListItem
+  }
+}
+
+query primeGuestLeadsCount($where: LeadWhereInput) {
+  leadsCount(where: $where)
+}
+
+query primeGuestLead($id: ID!) {
+  lead(id: $id) {
+    ...PrimeGuestLeadListItem
+    summary
+    dialogue {
+      id
+      createdAt
+    }
+    events(take: 50) {
+      id
+      createdAt
+      type
+      actor
+      data
+    }
+    bookings {
+      id
+      startsAt
+      endsAt
+      status
+      notes
+      room {
+        id
+      }
+    }
+  }
+}
+
+fragment PrimeGuestLeadListItem on Lead {
+  id
+  createdAt
+  updatedAt
+  name
+  contactType
+  contactValue
+  source
+  status
+  score
+  summary
+  lastEventAt
+  businessProfile {
+    id
+    name
+  }
+  assignedTo {
+    id
+    fullname
+    username
+  }
+}
+
+query primeGuestBusinessProfiles {
+  businessProfiles(orderBy: { name: asc }, take: 100) {
+    id
+    name
+  }
+}
+
+query primeGuestManagers {
+  users(take: 100) {
+    id
+    fullname
+    username
+  }
+}
+
+mutation primeGuestUpdateLead($id: ID!, $data: LeadUpdateInput!) {
+  updateLead(id: $id, data: $data) {
+    id
+    status
+    updatedAt
+  }
+}
+
+mutation primeGuestAddLeadNote($leadId: ID!, $data: LeadEventCreateInput!) {
+  addLeadEvent(leadId: $leadId, data: $data) {
+    id
+    lastEventAt
+    events(take: 1) {
+      id
+      type
+      data
+    }
+  }
+}
+
+query primeGuestStats {
+  primeGuestStats {
+    totalLeads
+    bookedLeads
+    bookingsScheduled
+    bookingsCompleted
+    handoffs
+    conversionRate
+    autonomyRate
+    averageMinutesToBooking
+    firstResponseLeads
+    averageMinutesToFirstResponse
+    totalTokens
+    averageTokensPerDialogue
+    estimatedCostUsd
+    averageCostPerDialogueUsd
+    byStatus {
+      status
+      count
+    }
+  }
+}

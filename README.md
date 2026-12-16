@@ -67,6 +67,39 @@ npm start
 BUILD_ASSETS_DIR=site-assets npm run build
 ```
 
+## Демо Prime Guest
+
+Демо-тенант поднимается одной командой из каталога `docker/`:
+
+```bash
+cd docker
+docker compose -f compose.demo.yaml up --build
+# → http://127.0.0.1:3000
+```
+
+При первом запуске контейнер применяет миграции, создаёт демо-профиль и трёх
+лидов, затем создаёт администратора и запускает приложение. Повторный запуск
+не дублирует данные и администратора. Данные хранятся в томе `demo-data`;
+сбросить демо можно командой `docker compose -f compose.demo.yaml down -v`.
+
+Демо-доступ по умолчанию: логин `demo`, пароль `primeguest-demo`. Для любого
+публичного показа задайте свои значения:
+
+```bash
+DEMO_ADMIN_USERNAME=admin DEMO_ADMIN_PASSWORD=change-me \
+  docker compose -f compose.demo.yaml up --build
+```
+
+Чат с агентом требует серверный ключ модели. Без него админка, лиды и
+аналитика работают, а ответы агента недоступны:
+
+```bash
+CHAT_API_KEY=... CHAT_MODEL=google/gemini-3.1-flash-lite-preview \
+  docker compose -f compose.demo.yaml up --build
+```
+
+Остановить демо: `docker compose -f compose.demo.yaml down`.
+
 ## Docker
 
 ```bash

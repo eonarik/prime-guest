@@ -14,6 +14,28 @@ export const AdminPage: React.FC = () => {
         <>
           <p className="intro">Управление сайтом</p>
           <nav aria-label="Разделы админки">
+            <Link className="section-card" to="/admin-panel/leads">
+              <span>
+                <strong>Лиды</strong>
+                <span className="description">
+                  Обращения из ИИ-чата: статус, контакт, саммари и запись.
+                </span>
+              </span>
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+            <Link className="section-card" to="/admin-panel/analytics">
+              <span>
+                <strong>Аналитика</strong>
+                <span className="description">
+                  Воронка лидов, конверсия в запись и доля автономных броней.
+                </span>
+              </span>
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
             <Link className="section-card" to="/admin-panel/errors">
               <span>
                 <strong>Page errors</strong>

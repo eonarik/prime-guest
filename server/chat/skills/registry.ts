@@ -1,6 +1,7 @@
 import type { ChatSkill } from './types'
+import { leadQualificationSkill } from './primeGuest'
 
-const skills: readonly ChatSkill[] = []
+const skills: readonly ChatSkill[] = [leadQualificationSkill]
 
 export const hasSkills: boolean = skills.length > 0
 

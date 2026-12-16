@@ -5,8 +5,9 @@ import { MainPage } from 'app/Custom/pages/MainPage'
 
 export const handle = {
   seo: {
-    title: 'haih.site',
-    description: '',
+    title: 'Prime Guest — AI-администратор, который закрывает заявку',
+    description:
+      'Prime Guest отвечает на вопросы, квалифицирует лида, бронирует видеозвонок и оставляет саммари в CRM.',
     path: '/',
     image: undefined,
   },

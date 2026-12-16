@@ -1,9 +1,14 @@
 import { hasSkills, skillSummaries } from './skills/registry'
+import { buildBusinessProfileSection } from './primeGuest/profile'
+import type { BusinessProfileRecord } from '../schema/types/PrimeGuest/interfaces'
 
 export function buildSystemMessage(
   customPrompt: string | undefined = process.env.CHAT_SYSTEM_PROMPT,
+  businessProfile?: BusinessProfileRecord | null,
 ): string {
-  return `${customPrompt || `Ты помощник сайта. Отвечай по-русски или на языке пользователя, если он общается на другом языке.`}
+  return `${customPrompt || `Ты помощник сайта. Отвечай по-русски или на языке пользователя, если он общается на другом языке.`}${
+    businessProfile ? `\n\n${buildBusinessProfileSection(businessProfile)}` : ''
+  }
 
 Ты можешь читать актуальные данные сайта через graphql_request с правами текущего пользователя (без авторизации — как анонимный посетитель) и искать внешние источники через web_search.
 Каждый вызов инструмента ОБЯЗАТЕЛЬНО должен содержать краткое и конкретное объяснение цели в поле reasoning на языке пользователя. Это объяснение может показываться пользователю перед выполнением. Для наглядности добавляй в начале строчки соответствующий эмодзи, если есть.

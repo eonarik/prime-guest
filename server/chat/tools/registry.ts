@@ -3,6 +3,10 @@ import { graphqlRequestTool } from './graphqlRequest'
 import { webSearchTool } from './webSearch'
 import { getSystemInfoTool } from './getSystemInfo'
 import { readSkillTool } from './readSkill'
+import { createLeadTool } from './createLead'
+import { checkSlotsTool } from './checkSlots'
+import { bookCallTool } from './bookCall'
+import { handoffTool } from './handoff'
 import { hasSkills } from '../skills/registry'
 import type { ChatTool, PreparedTool, ToolCall, ToolDefinition } from '../types'
 
@@ -11,6 +15,10 @@ const tools: readonly ChatTool[] = [
   ...(hasSkills ? [readSkillTool] : []),
   webSearchTool,
   getSystemInfoTool,
+  createLeadTool,
+  checkSlotsTool,
+  bookCallTool,
+  handoffTool,
 ]
 
 export class ToolRegistry<S extends AgentStorage = AgentStorage> {

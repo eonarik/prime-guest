@@ -15,6 +15,7 @@ async function main() {
       database: { type: 'string' },
       'password-stdin': { type: 'boolean' },
       'allow-existing-users': { type: 'boolean' },
+      'if-empty': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   })
@@ -24,7 +25,9 @@ async function main() {
 Provide the password via ADMIN_PASSWORD or --password-stdin.
 Creates an active administrator only when the User table is empty.
 Default database: server/database/data/database.sqlite in this project.
-Use --allow-existing-users to explicitly create an additional administrator. Existing accounts are never updated.`)
+Use --allow-existing-users to explicitly create an additional administrator.
+Use --if-empty to exit successfully when users already exist (demo startup).
+Existing accounts are never updated.`)
     return
   }
   const username = values.username?.trim()
@@ -50,11 +53,16 @@ Use --allow-existing-users to explicitly create an additional administrator. Exi
     process.env.DATABASE_FILENAME = resolve(values.database)
   }
   const database = createDatabase()
+  let created = false
   try {
     await migrateDatabase(database)
     await database.transaction(async (trx) => {
       await lockDatabaseWrite(trx, 'administrator')
       if (!values['allow-existing-users'] && (await trx('User').first('id'))) {
+        if (values['if-empty']) {
+          console.log('Administrator already exists, skipping')
+          return
+        }
         throw new Error(
           'Cannot create administrator: the database already contains users',
         )
@@ -68,8 +76,9 @@ Use --allow-existing-users to explicitly create an additional administrator. Exi
         sudo: true,
         isAiAgent: false,
       })
+      created = true
     })
-    console.log(`Administrator "${username}" created`)
+    if (created) console.log(`Administrator "${username}" created`)
   } finally {
     await database.destroy()
   }

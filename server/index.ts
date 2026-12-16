@@ -4,6 +4,10 @@ import { getDatabase, migrateDatabase } from './database'
 import express, { type ErrorRequestHandler } from 'express'
 import { logDevError } from './errorLogging'
 import { setupChat } from './chat'
+import {
+  primeGuestSchedulerEnabled,
+  startPrimeGuestScheduler,
+} from './chat/primeGuest/scheduler'
 import { setupCodexChat } from './codex'
 import { createServer } from 'node:http'
 import { listen, getServerUrls } from './listen'
@@ -28,6 +32,7 @@ const dev = process.env.NODE_ENV === 'development'
 let stopGraphql: (() => Promise<void>) | null = null
 let vite: ViteDevServer | null = null
 let stopCalls: (() => Promise<void>) | null = null
+let stopScheduler: (() => void) | null = null
 let stopping = false
 let metricsServer: ReturnType<typeof startMetricsServer> = null
 
@@ -45,6 +50,7 @@ function setupShutdown(server: ReturnType<typeof createServer>) {
 
     try {
       metricsServer?.close()
+      stopScheduler?.()
       await stopCalls?.()
 
       if (stopGraphql) {
@@ -139,6 +145,10 @@ async function startServer() {
   }
 
   app.use(logRequestError)
+
+  if (primeGuestSchedulerEnabled()) {
+    stopScheduler = startPrimeGuestScheduler(db)
+  }
 
   metricsServer = startMetricsServer()
   setupShutdown(httpServer)

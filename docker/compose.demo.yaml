@@ -1,0 +1,35 @@
+name: prime-guest-demo
+
+services:
+  app:
+    build:
+      context: ..
+      target: development
+      args:
+        VITE_CLIENT_CERT_LOGIN: 'false'
+        VITE_CHAT_AGENT: ${VITE_CHAT_AGENT:-legacy}
+    init: true
+    ports:
+      - 127.0.0.1:${DEMO_PORT:-3000}:3000
+    environment:
+      NODE_ENV: development
+      PORT: '3000'
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: /app/server/database/data/database.sqlite
+      JWT_SECRET: ${JWT_SECRET:-prime-guest-demo-secret-change-me}
+      CHAT_API_BASE_URL: ${CHAT_API_BASE_URL:-https://openrouter.ai/api/v1}
+      CHAT_API_KEY: ${CHAT_API_KEY:-}
+      CHAT_MODEL: ${CHAT_MODEL:-google/gemini-3.1-flash-lite-preview}
+      PRIME_GUEST_SCHEDULER: '1'
+      DEMO_ADMIN_USERNAME: ${DEMO_ADMIN_USERNAME:-demo}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-primeguest-demo}
+      DEMO_PORT: ${DEMO_PORT:-3000}
+    volumes:
+      - demo-data:/app/server/database/data
+      - ../shared:/app/shared
+      - ../uploads:/app/uploads
+      - ../storage:/app/storage
+    command: ['sh', 'docker/demo-entrypoint.sh']
+
+volumes:
+  demo-data: null

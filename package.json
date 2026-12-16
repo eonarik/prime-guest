@@ -41,7 +41,8 @@
     "e2e:report": "playwright show-report",
     "db:migrate": "node scripts/database.mjs latest",
     "db:migrations": "node scripts/database.mjs list",
-    "db:make": "node scripts/database.mjs make"
+    "db:make": "node scripts/database.mjs make",
+    "seed:prime-guest": "tsx scripts/seed-prime-guest.ts"
   },
   "dependencies": {
     "@apollo/client": "^4.2.0",
