@@ -5,6 +5,8 @@ import { Button } from 'app/Custom/ui/atoms/Button'
 import { SelectField } from 'app/Custom/ui/atoms/SelectField'
 import { TextArea } from 'app/Custom/ui/atoms/TextArea'
 import { Field } from 'app/Custom/ui/molecules/Field'
+import { CallInviteCard } from 'app/Custom/ui/molecules/CallInviteCard'
+import { LeadSummaryCard } from 'app/Custom/ui/molecules/LeadSummaryCard'
 import {
   LeadEventType,
   LeadStatus,
@@ -14,7 +16,12 @@ import {
   usePrimeGuestUpdateLeadMutation,
   type PrimeGuestLeadQuery,
 } from 'app/gql/generated'
-import { LEAD_EVENT_LABELS, describeEventData } from './events'
+import {
+  LEAD_EVENT_LABELS,
+  buildLeadSignals,
+  describeEventData,
+  getCallInvite,
+} from './events'
 import { LEAD_STATUS_LABELS, LEAD_STATUS_ORDER } from './statuses'
 
 const dateFormat = new Intl.DateTimeFormat('ru-RU', {
@@ -140,6 +147,19 @@ const LeadContent: React.FC<{
     [],
   )
 
+  const callInvite = getCallInvite(lead.events)
+  const inviteBooking = callInvite?.bookingId
+    ? lead.bookings.find((booking) => booking.id === callInvite.bookingId)
+    : undefined
+
+  const summaryTags = [
+    { label: 'Оценка', value: String(lead.score) },
+    { label: 'Статус', value: LEAD_STATUS_LABELS[lead.status] },
+    ...(lead.source ? [{ label: 'Источник', value: lead.source }] : []),
+  ]
+
+  const signals = buildLeadSignals(lead.events)
+
   return (
     <>
       <p>
@@ -161,6 +181,16 @@ const LeadContent: React.FC<{
         <span>Оценка: {lead.score}</span>
         <span>Профиль: {lead.businessProfile?.name ?? '—'}</span>
       </div>
+      {callInvite && (
+        <CallInviteCard
+          callUrl={callInvite.callUrl}
+          accessCode={callInvite.accessCode}
+          startsAtLabel={
+            inviteBooking ? formatDate(inviteBooking.startsAt) : null
+          }
+          testId="lead-call-invite"
+        />
+      )}
       <h3>Саммари</h3>
       <TextArea
         value={summary}
@@ -175,6 +205,12 @@ const LeadContent: React.FC<{
       >
         Сохранить саммари
       </Button>
+      <LeadSummaryCard
+        summary={lead.summary}
+        tags={summaryTags}
+        signals={signals}
+        testId="lead-summary-card"
+      />
       {lead.dialogue && (
         <p>
           <Link to={`/admin-panel/chat/dialogues/${lead.dialogue.id}`}>

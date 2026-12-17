@@ -46,10 +46,12 @@ export const ChatWindow = styled.div`
   height: 100%;
   max-height: 100dvh;
   border-radius: 0;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(124, 108, 246, 0.2);
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(0, 0, 0, 0.05);
+    0 30px 80px rgba(49, 40, 116, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -73,7 +75,7 @@ export const ChatWindow = styled.div`
     width: 380px;
     height: min(500px, calc(100dvh - 80px));
     max-height: calc(100dvh - 80px);
-    border-radius: 16px;
+    border-radius: 24px;
     &[data-expanded='true'] {
       top: 0;
       left: 0;
@@ -83,6 +85,7 @@ export const ChatWindow = styled.div`
       height: 100%;
       max-height: 100dvh;
       border-radius: 0;
+      border: 0;
     }
   }
 `
@@ -97,18 +100,22 @@ export const ChatHeader = styled.div`
   }
 
   padding: 16px 20px;
-  background: #f9fafb;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(238, 237, 255, 0.86)
+  );
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid rgba(124, 108, 246, 0.16);
 `
 
 export const ChatTitle = styled.h3`
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: ${theme.colors.primary};
 `
 
 export const HeaderButtons = styled.div`
@@ -125,11 +132,11 @@ export const HeaderButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6b7280;
+  color: ${theme.colors.secondary};
   transition: color 0.2s;
 
   &:hover {
-    color: #1f2937;
+    color: ${theme.colors.primary};
   }
 
   svg {
@@ -189,8 +196,22 @@ export const ChatInputContainer = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   padding: 16px 24px 24px;
-  background: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.72) 32%
+  );
   grid-row: 2;
+`
+
+export const ChatField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 `
 
 export const ChatForm = styled.form`
@@ -198,11 +219,19 @@ export const ChatForm = styled.form`
   gap: 12px;
   align-items: center;
   margin: 0 auto;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
   border-radius: 24px;
   padding: 8px 8px 8px 16px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 14px 34px rgba(49, 40, 116, 0.12);
+  border: 1px solid rgba(124, 108, 246, 0.22);
+
+  &:focus-within {
+    border-color: rgba(124, 108, 246, 0.5);
+    box-shadow:
+      0 14px 34px rgba(49, 40, 116, 0.14),
+      ${theme.shadows.focus};
+  }
 `
 
 export const ChatTextarea = styled.textarea`
@@ -212,7 +241,7 @@ export const ChatTextarea = styled.textarea`
   border: none;
   border-radius: 0;
   background: transparent;
-  color: #1f2937;
+  color: ${theme.colors.foreground};
   font-size: 1rem;
   font-family: inherit;
   resize: none;
@@ -221,7 +250,7 @@ export const ChatTextarea = styled.textarea`
   line-height: 1.5;
 
   &::placeholder {
-    color: #9ca3af;
+    color: ${theme.colors.muted};
   }
 `
 
@@ -230,9 +259,9 @@ export const SendButton = styled.button`
   height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #9ca3af;
+  background: rgba(124, 108, 246, 0.24);
   &[data-has-text='true'] {
-    background: #1f2937;
+    background: linear-gradient(135deg, #7c6cf6, #4f46e5);
   }
   border: none;
   cursor: pointer;
@@ -243,9 +272,9 @@ export const SendButton = styled.button`
   font-size: 0;
 
   &:hover {
-    background: #6b7280;
+    background: rgba(124, 108, 246, 0.36);
     &[data-has-text='true'] {
-      background: #374151;
+      background: linear-gradient(135deg, #6d5dfc, #4338ca);
     }
     transform: scale(1.05);
   }
@@ -263,7 +292,7 @@ export const StopButton = styled.button`
   height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #1f2937;
+  background: linear-gradient(135deg, #7c6cf6, #4f46e5);
   border: none;
   cursor: pointer;
   display: flex;
@@ -273,7 +302,7 @@ export const StopButton = styled.button`
   font-size: 0;
 
   &:hover {
-    background: #374151;
+    background: linear-gradient(135deg, #6d5dfc, #4338ca);
     transform: scale(1.05);
   }
 
@@ -324,7 +353,7 @@ export const TypingIndicator = styled.div`
 export const WelcomeMessage = styled.div`
   text-align: center;
   padding: 48px 24px;
-  color: #6b7280;
+  color: ${theme.colors.secondary};
   font-size: 1rem;
   line-height: 1.6;
   display: flex;
@@ -334,14 +363,80 @@ export const WelcomeMessage = styled.div`
   grid-row: 1;
 
   h4 {
-    color: #1f2937;
+    color: ${theme.colors.primary};
     margin: 0 0 12px;
     font-size: 1.75rem;
-    font-weight: 600;
+    font-weight: 650;
+    letter-spacing: -0.01em;
   }
 
   p {
     max-width: 400px;
+  }
+`
+
+export const QuickReplies = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+`
+
+export const QuickReplyButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: ${theme.radii.full};
+  border: 1px solid rgba(124, 108, 246, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 24px rgba(49, 40, 116, 0.1);
+  color: ${theme.colors.primary};
+  font: 600 0.9375rem/1.2 ${theme.font};
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+
+  span {
+    color: ${theme.colors.accent};
+    transition: transform 0.18s ease;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(238, 237, 255, 0.92)
+    );
+    border-color: rgba(124, 108, 246, 0.5);
+    box-shadow: 0 16px 32px rgba(49, 40, 116, 0.16);
+
+    span {
+      transform: translateX(2px);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 10px 24px rgba(49, 40, 116, 0.1),
+      ${theme.shadows.focus};
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
   }
 `
 

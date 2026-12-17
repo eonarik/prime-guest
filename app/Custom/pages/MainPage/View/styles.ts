@@ -9,18 +9,6 @@ export const MainPageViewStyled = styled.div`
   max-width: 1200px;
   margin: 0 auto;
 
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 16px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: ${theme.colors.secondary};
-  }
-
   .hero {
     position: relative;
     display: grid;
@@ -44,10 +32,6 @@ export const MainPageViewStyled = styled.div`
     color: ${theme.colors.text.light};
     overflow: hidden;
     box-shadow: 0 32px 64px rgba(16, 42, 32, 0.22);
-
-    .eyebrow {
-      color: #a7f3d0;
-    }
 
     h1 {
       font-size: clamp(34px, 4.4vw, 58px);
@@ -212,56 +196,6 @@ export const MainPageViewStyled = styled.div`
     padding: 0 24px;
   }
 
-  .proof article {
-    padding: 26px;
-    border-radius: 20px;
-    background: ${theme.backgrounds.paper};
-    border: 1px solid ${theme.colors.divider};
-    box-shadow: 0 18px 40px rgba(32, 55, 44, 0.07);
-  }
-
-  .proof strong {
-    display: block;
-    font-size: 34px;
-    line-height: 1;
-    color: ${theme.colors.primary};
-    letter-spacing: -0.02em;
-  }
-
-  .proof span {
-    display: block;
-    margin-top: 8px;
-    font-weight: 700;
-    font-size: 15px;
-  }
-
-  .proof p {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: ${theme.colors.text.secondary};
-  }
-
-  .section-head {
-    max-width: 640px;
-    margin-bottom: 40px;
-  }
-
-  .section-head h2,
-  .cta h2 {
-    font-size: clamp(28px, 3vw, 40px);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-    color: ${theme.colors.primary};
-  }
-
-  .section-head > p:last-child {
-    margin-top: 16px;
-    font-size: 16px;
-    line-height: 1.6;
-    color: ${theme.colors.text.secondary};
-  }
-
   .flow ol {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -272,39 +206,8 @@ export const MainPageViewStyled = styled.div`
   }
 
   .flow li {
-    position: relative;
-    padding: 26px;
-    border-radius: 20px;
-    background: ${theme.backgrounds.paper};
-    border: 1px solid ${theme.colors.divider};
-    color: ${theme.colors.primary};
-  }
-
-  .flow li svg {
-    margin-top: 34px;
-  }
-
-  .flow li .number {
-    position: absolute;
-    top: 20px;
-    right: 22px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: ${theme.colors.muted};
-  }
-
-  .flow h3 {
-    margin-top: 16px;
-    font-size: 17px;
-    line-height: 1.3;
-  }
-
-  .flow li p {
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: ${theme.colors.text.secondary};
+    min-width: 0;
+    list-style: none;
   }
 
   .trust {
@@ -318,30 +221,6 @@ export const MainPageViewStyled = styled.div`
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-  }
-
-  .trust-grid article {
-    padding: 26px;
-    border-radius: 18px;
-    background: #fff;
-    border: 1px solid #e7e4d7;
-  }
-
-  .trust-grid svg {
-    color: ${theme.colors.primary};
-  }
-
-  .trust-grid h3 {
-    margin-top: 14px;
-    font-size: 17px;
-    color: ${theme.colors.primary};
-  }
-
-  .trust-grid p {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: ${theme.colors.text.secondary};
   }
 
   .cta {
@@ -359,22 +238,6 @@ export const MainPageViewStyled = styled.div`
       ),
       #173f2e;
     color: #fff;
-  }
-
-  .cta .eyebrow {
-    color: #a7f3d0;
-  }
-
-  .cta h2 {
-    color: #fff;
-  }
-
-  .cta p {
-    margin-top: 14px;
-    max-width: 620px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.72);
   }
 
   .cta .actions {

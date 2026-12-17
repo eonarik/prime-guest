@@ -4,11 +4,32 @@ import { theme } from '.'
 export const HtmlStyled = styled.html`
   font-family: ${theme.font};
   color: ${theme.colors.foreground};
-  background: ${theme.backgrounds.page};
+  background:
+    radial-gradient(
+      1200px 680px at 50% -18%,
+      rgba(124, 108, 246, 0.16),
+      transparent 62%
+    ),
+    radial-gradient(
+      980px 560px at 104% 4%,
+      rgba(56, 189, 248, 0.1),
+      transparent 58%
+    ),
+    radial-gradient(
+      900px 620px at -6% 108%,
+      rgba(167, 139, 250, 0.12),
+      transparent 58%
+    ),
+    ${theme.backgrounds.page};
+  background-attachment: fixed;
   line-height: 1.5;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   scroll-padding-top: 112px;
+  ::selection {
+    background: rgba(124, 108, 246, 0.22);
+    color: ${theme.colors.primary};
+  }
   body {
     margin: 0;
   }

@@ -8,12 +8,14 @@ const breakpoints = {
 
 const colors = {
   // Primary colors
-  primary: '#173f2e',
-  secondary: '#68716a',
-  foreground: '#20372c',
+  primary: '#312874',
+  secondary: '#6f6a86',
+  foreground: '#211a3d',
   background: '#ffffff',
   muted: '#9ca3af',
-  link: '#0042ad',
+  link: '#5145cd',
+  accent: '#7c6cf6',
+  accentSoft: '#eff0ff',
 
   // States
   success: '#10b981',
@@ -27,17 +29,17 @@ const colors = {
 
   // Text
   text: {
-    primary: '#20372c',
-    secondary: '#68716a',
+    primary: '#211a3d',
+    secondary: '#6f6a86',
     disabled: '#9ca3af',
     light: '#ffffff',
   },
   textMuted: '#9ca3af',
 
   // Borders and dividers
-  divider: '#e2e4da',
-  border: '#e2e4da',
-  borderHover: '#d1d5db',
+  divider: '#e7e4f4',
+  border: '#e7e4f4',
+  borderHover: '#d6d1ec',
 
   // Special
   star: '#fbbf24',
@@ -59,10 +61,11 @@ const colors = {
 } as const
 
 const backgrounds = {
-  page: '#faf9f5',
+  page: '#f7f7fb',
   paper: '#ffffff',
   elevated: '#ffffff',
   overlay: 'rgba(0, 0, 0, 0.5)',
+  glass: 'rgba(255, 255, 255, 0.72)',
 } as const
 
 export const theme = {
@@ -92,13 +95,16 @@ export const theme = {
     sm: '4px',
     md: '6px',
     lg: '8px',
+    xl: '16px',
+    xxl: '24px',
     full: '9999px',
   },
 
   shadows: {
     sm: '0 1px 2px rgba(0, 0, 0, 0.05)',
     md: '0 4px 6px rgba(0, 0, 0, 0.1)',
-    focus: '0 0 0 3px rgba(23, 63, 46, 0.18)',
+    lg: '0 24px 60px rgba(49, 40, 116, 0.14)',
+    focus: '0 0 0 3px rgba(49, 40, 116, 0.18)',
   },
 
   transitions: {

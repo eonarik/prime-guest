@@ -1,5 +1,6 @@
 import { MarkdownStyled } from 'app/Custom/components/Markdown/styles'
 import { styled } from '@linaria/react'
+import { theme } from '../../../../theme'
 
 export const MessageStyled = styled.div`
   max-width: 85%;
@@ -9,10 +10,12 @@ export const MessageStyled = styled.div`
   line-height: 1.6;
   overflow-wrap: anywhere;
   align-self: flex-start;
-  background: #ffffff;
-  color: #1f2937;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  color: ${theme.colors.foreground};
+  border: 1px solid rgba(124, 108, 246, 0.16);
   border-bottom-left-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 22px rgba(49, 40, 116, 0.08);
   ${MarkdownStyled} img {
     max-width: min(100%, 420px);
     max-height: 420px;
@@ -23,11 +26,12 @@ export const MessageStyled = styled.div`
 
   &[data-user='true'] {
     align-self: flex-end;
-    background: #3b82f6;
+    background: linear-gradient(135deg, #7c6cf6, #4f46e5);
     color: #fff;
+    border-color: rgba(124, 108, 246, 0.35);
     border-bottom-right-radius: 6px;
     border-bottom-left-radius: 20px;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+    box-shadow: 0 10px 26px rgba(79, 70, 229, 0.28);
     ${MarkdownStyled} {
       a {
         color: inherit;

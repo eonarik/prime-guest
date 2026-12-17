@@ -11,6 +11,10 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { useChatContext } from 'app/Custom/components/Chat/ChatWidget/context'
+import { Eyebrow } from 'app/Custom/ui/atoms/Eyebrow'
+import { FeatureCard } from 'app/Custom/ui/molecules/FeatureCard'
+import { SectionHeader } from 'app/Custom/ui/molecules/SectionHeader'
+import { StatCard } from 'app/Custom/ui/molecules/StatCard'
 import { MainPageViewStyled } from './styles'
 
 const steps = [
@@ -34,7 +38,7 @@ const steps = [
     title: 'Оставляет саммари в CRM',
     text: 'Менеджер получает лид, историю диалога и готовый контекст для звонка.',
   },
-]
+] as const
 
 const proof = [
   {
@@ -52,7 +56,11 @@ const proof = [
     label: 'целевой путь до брони',
     text: 'Обращение превращается в слот, а не в «мы вам перезвоним».',
   },
-]
+] as const
+
+const stepTones = ['emerald', 'amber', 'blue', 'violet'] as const
+const proofTones = ['slate', 'emerald', 'amber'] as const
+const trustTones = ['emerald', 'amber', 'violet'] as const
 
 export const MainPageView: React.FC = () => {
   const chat = useChatContext()
@@ -62,10 +70,9 @@ export const MainPageView: React.FC = () => {
     <MainPageViewStyled>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <Sparkles size={16} aria-hidden="true" /> AI-администратор
-            фронт-офиса
-          </p>
+          <Eyebrow icon={Sparkles} tone="light">
+            AI-администратор фронт-офиса
+          </Eyebrow>
           <h1 id="hero-title">
             Закрывает заявку,
             <br />а не пересылает её менеджеру
@@ -117,35 +124,36 @@ export const MainPageView: React.FC = () => {
       </section>
 
       <section className="proof" aria-label="Ключевые свойства">
-        {proof.map((item) => (
-          <article key={item.label}>
-            <strong>{item.value}</strong>
-            <span>{item.label}</span>
-            <p>{item.text}</p>
-          </article>
+        {proof.map((item, index) => (
+          <StatCard
+            key={item.label}
+            value={item.value}
+            label={item.label}
+            description={item.text}
+            tone={proofTones[index]}
+          />
         ))}
       </section>
 
       <section className="flow" aria-labelledby="flow-title">
-        <div className="section-head">
-          <p className="eyebrow">Как это работает</p>
-          <h2 id="flow-title">От вопроса до звонка — четыре шага</h2>
-          <p>
-            Агент работает не как чат-бот с ответами, а как сотрудник с
-            процессом и инструментами.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Как это работает"
+          id="flow-title"
+          title="От вопроса до звонка — четыре шага"
+          description="Агент работает не как чат-бот с ответами, а как сотрудник с процессом и инструментами."
+        />
         <ol>
           {steps.map((step, index) => {
-            const Icon = step.icon
             return (
               <li key={step.title}>
-                <span className="number">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <Icon size={22} aria-hidden="true" />
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <FeatureCard
+                  icon={step.icon}
+                  title={step.title}
+                  description={step.text}
+                  badge={String(index + 1).padStart(2, '0')}
+                  tone={stepTones[index]}
+                  titleAs="h3"
+                />
               </li>
             )
           })}
@@ -153,47 +161,45 @@ export const MainPageView: React.FC = () => {
       </section>
 
       <section className="trust" aria-labelledby="trust-title">
-        <div className="section-head">
-          <p className="eyebrow">Почему это выдерживает пилот</p>
-          <h2 id="trust-title">Не демо-скрипт, а рабочая система</h2>
-        </div>
+        <SectionHeader
+          eyebrow="Почему это выдерживает пилот"
+          id="trust-title"
+          title="Не демо-скрипт, а рабочая система"
+        />
         <div className="trust-grid">
-          <article>
-            <ShieldCheck size={24} aria-hidden="true" />
-            <h3>Данные под контролем</h3>
-            <p>
-              Свой контур развёртывания, минимизация логов и доступ к лидам
-              только у администраторов.
-            </p>
-          </article>
-          <article>
-            <Clock3 size={24} aria-hidden="true" />
-            <h3>Метрики из событий</h3>
-            <p>
-              Конверсия, автономность, время до записи и стоимость диалога
-              считаются по фактическим событиям воронки.
-            </p>
-          </article>
-          <article>
-            <ClipboardCheck size={24} aria-hidden="true" />
-            <h3>Повторяемый запуск</h3>
-            <p>
-              Демо-тенант поднимается одной командой: миграции, данные,
-              администратор и приложение.
-            </p>
-          </article>
+          <FeatureCard
+            icon={ShieldCheck}
+            title="Данные под контролем"
+            description="Свой контур развёртывания, минимизация логов и доступ к лидам только у администраторов."
+            tone={trustTones[0]}
+            titleAs="h3"
+          />
+          <FeatureCard
+            icon={Clock3}
+            title="Метрики из событий"
+            description="Конверсия, автономность, время до записи и стоимость диалога считаются по фактическим событиям воронки."
+            tone={trustTones[1]}
+            titleAs="h3"
+          />
+          <FeatureCard
+            icon={ClipboardCheck}
+            title="Повторяемый запуск"
+            description="Демо-тенант поднимается одной командой: миграции, данные, администратор и приложение."
+            tone={trustTones[2]}
+            titleAs="h3"
+          />
         </div>
       </section>
 
       <section className="cta" aria-labelledby="cta-title">
-        <div>
-          <p className="eyebrow">Живое демо</p>
-          <h2 id="cta-title">Покажем сценарий целиком</h2>
-          <p>
-            Обращение в чате, квалификация, запись на звонок и карточка лида в
-            админке — без ручных переносов данных.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Живое демо"
+          icon={Sparkles}
+          id="cta-title"
+          title="Покажем сценарий целиком"
+          description="Обращение в чате, квалификация, запись на звонок и карточка лида в админке — без ручных переносов данных."
+          tone="light"
+        />
         <div className="actions">
           <button type="button" className="primary light" onClick={openChat}>
             Открыть чат <ArrowRight size={18} aria-hidden="true" />

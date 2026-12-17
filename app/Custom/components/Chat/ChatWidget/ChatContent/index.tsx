@@ -3,6 +3,8 @@ import {
   ChatContentContainer,
   ChatMessages,
   ChatInputContainer,
+  QuickReplies,
+  QuickReplyButton,
   WelcomeMessage,
   TypingIndicator,
 } from '../styles'
@@ -10,11 +12,21 @@ import { ChatInputForm } from '../ChatInputForm'
 import { useChatContext } from '../context'
 import { ChatMessageMemo } from '../ChatMessage'
 
+const quickReplies = ['Хочу демо', 'Нужна консультация', 'Узнать цену'] as const
+
 export const ChatContent: React.FC = () => {
-  const { messages, welcomeTitle, welcomeText, showTypingIndicator } =
-    useChatContext()
+  const {
+    messages,
+    welcomeTitle,
+    welcomeText,
+    showTypingIndicator,
+    submitMessage,
+    isLoading,
+  } = useChatContext()
 
   const messagesContainerRef = useRef<HTMLDivElement>(null)
+
+  const handleQuickReply = (reply: string) => () => submitMessage(reply)
 
   const scrolledMessageIdsRef = useRef(new Set<string>())
   const scrollAnimationRef = useRef<number | null>(null)
@@ -141,6 +153,19 @@ export const ChatContent: React.FC = () => {
         <WelcomeMessage>
           <h4>{welcomeTitle}</h4>
           <p>{welcomeText}</p>
+          <QuickReplies aria-label="Быстрые варианты запроса">
+            {quickReplies.map((reply) => (
+              <QuickReplyButton
+                key={reply}
+                type="button"
+                disabled={isLoading}
+                onClick={handleQuickReply(reply)}
+              >
+                {reply}
+                <span aria-hidden="true">→</span>
+              </QuickReplyButton>
+            ))}
+          </QuickReplies>
         </WelcomeMessage>
       )}
 

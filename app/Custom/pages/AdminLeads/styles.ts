@@ -30,8 +30,8 @@ export const AdminLeadsStyled = styled.section`
   }
 
   .view-tabs a[aria-current='true'] {
-    border-color: ${theme.colors.primary};
-    background: rgb(23 63 46 / 10%);
+    border-color: ${theme.colors.accent};
+    background: ${theme.colors.accentSoft};
     color: ${theme.colors.primary};
   }
 
@@ -51,9 +51,20 @@ export const AdminLeadsStyled = styled.section`
   article {
     min-width: 0;
     padding: 16px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 8px;
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 26px rgba(49, 40, 116, 0.07);
     overflow-wrap: anywhere;
+    transition:
+      transform ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
+  }
+
+  article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(49, 40, 116, 0.12);
   }
 
   .lead-meta {
@@ -115,8 +126,10 @@ export const AdminLeadsStyled = styled.section`
   .kanban-column {
     flex: 0 0 240px;
     padding: 12px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 8px;
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
   }
 
   .kanban-column h2 {
