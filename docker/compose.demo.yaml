@@ -10,7 +10,7 @@ services:
         VITE_CHAT_AGENT: ${VITE_CHAT_AGENT:-legacy}
     init: true
     ports:
-      - 127.0.0.1:${DEMO_PORT:-3000}:3000
+      - ${DEMO_HOST:-127.0.0.1}:${DEMO_PORT:-3000}:3000
     environment:
       NODE_ENV: development
       PORT: '3000'
@@ -21,6 +21,7 @@ services:
       CHAT_API_KEY: ${CHAT_API_KEY:-}
       CHAT_MODEL: ${CHAT_MODEL:-google/gemini-3.1-flash-lite-preview}
       PRIME_GUEST_SCHEDULER: '1'
+      DEMO_MODE: '1'
       DEMO_ADMIN_USERNAME: ${DEMO_ADMIN_USERNAME:-demo}
       DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-primeguest-demo}
       DEMO_PORT: ${DEMO_PORT:-3000}

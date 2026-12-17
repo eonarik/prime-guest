@@ -4,10 +4,10 @@ import { theme } from 'app/Custom/theme'
 export const StatCardStyled = styled.article`
   position: relative;
   padding: 26px;
-  border-radius: 20px;
+  border-radius: ${theme.radii.lg};
   background: ${theme.backgrounds.paper};
   border: 1px solid ${theme.colors.divider};
-  box-shadow: 0 18px 40px rgba(32, 55, 44, 0.07);
+  box-shadow: ${theme.shadows.sm};
   overflow: hidden;
 
   &::after {
@@ -15,15 +15,23 @@ export const StatCardStyled = styled.article`
     position: absolute;
     inset: auto 0 0 0;
     height: 3px;
-    background: linear-gradient(90deg, #10b981, #34d399);
+    background: ${theme.backgrounds.gradient};
   }
 
   &[data-tone='amber']::after {
-    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    background: linear-gradient(
+      90deg,
+      ${theme.colors.primary},
+      ${theme.colors.accent}
+    );
   }
 
   &[data-tone='slate']::after {
-    background: linear-gradient(90deg, #173f2e, #3f6b55);
+    background: linear-gradient(
+      90deg,
+      ${theme.colors.primaryHover},
+      ${theme.colors.accent}
+    );
   }
 
   strong {
@@ -31,6 +39,7 @@ export const StatCardStyled = styled.article`
     font-size: 34px;
     line-height: 1;
     color: ${theme.colors.primary};
+    font-family: ${theme.fontDisplay};
     letter-spacing: -0.02em;
   }
 

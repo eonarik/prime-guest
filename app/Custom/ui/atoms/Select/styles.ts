@@ -18,12 +18,12 @@ export const SelectTriggerStyled = styled.button`
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  min-height: 46px;
+  min-height: ${theme.tapTarget};
   box-sizing: border-box;
   padding: 10px 14px;
   border: 1px solid ${theme.colors.border};
-  border-radius: 10px;
-  background: ${theme.colors.background};
+  border-radius: ${theme.radii.md};
+  background: ${theme.backgrounds.paper};
   color: ${theme.colors.foreground};
   font: inherit;
   text-align: left;
@@ -32,11 +32,12 @@ export const SelectTriggerStyled = styled.button`
     border-color: ${theme.colors.borderHover};
   }
   &:focus-visible {
-    outline: 2px solid ${theme.colors.primary};
-    outline-offset: 2px;
+    border-color: ${theme.colors.primary};
+    box-shadow: ${theme.shadows.focus};
+    outline: none;
   }
   &:disabled {
-    background: #f2f3ef;
+    background: ${theme.colors.gray[100]};
     opacity: 0.7;
     cursor: not-allowed;
   }

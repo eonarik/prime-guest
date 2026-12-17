@@ -21,15 +21,22 @@ export const AdminPageStyled = styled.section`
     align-items: flex-start;
     gap: 16px;
     padding: 24px;
-    background: ${theme.backgrounds.paper};
-    border: 1px solid ${theme.colors.border};
-    border-radius: 16px;
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(124, 108, 246, 0.18);
+    border-radius: ${theme.radii.xxl};
     color: ${theme.colors.primary};
     text-decoration: none;
-    box-shadow: ${theme.shadows.sm};
+    box-shadow: 0 14px 34px rgba(49, 40, 116, 0.08);
+    transition:
+      transform ${theme.transitions.fast},
+      border-color ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
   }
   .section-card:hover {
-    border-color: ${theme.colors.primary};
+    border-color: rgba(124, 108, 246, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px rgba(49, 40, 116, 0.12);
   }
   .section-card strong {
     display: block;

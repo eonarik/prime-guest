@@ -18,6 +18,8 @@ import { useLocation } from 'react-router'
 export type ChatContextValue = {
   technicalEvents: CodexStreamEvent[]
   messages: ChatMessage[]
+  slotOptions: ChatSlotOptions | null
+  clearSlotOptions: () => void
   isLoading: boolean
   showTypingIndicator: boolean
   isOpen: boolean
@@ -34,6 +36,45 @@ export type ChatContextValue = {
   placeholder: string
   initialMessage: string
   initialMessageSetter: React.Dispatch<React.SetStateAction<string>>
+}
+
+export type ChatSlotOption = {
+  startsAt: string
+  endsAt: string
+  label: string
+}
+
+export type ChatSlotOptions = {
+  date: string
+  timezone: string
+  slots: ChatSlotOption[]
+}
+
+function readSlotOptions(data: unknown): ChatSlotOptions | null {
+  if (!data || typeof data !== 'object') {
+    return null
+  }
+  const value = data as Record<string, unknown>
+  if (
+    value.kind !== 'slots' ||
+    typeof value.date !== 'string' ||
+    typeof value.timezone !== 'string' ||
+    !Array.isArray(value.slots)
+  ) {
+    return null
+  }
+  const slots = value.slots.filter(
+    (slot): slot is ChatSlotOption =>
+      Boolean(slot) &&
+      typeof slot === 'object' &&
+      typeof (slot as ChatSlotOption).startsAt === 'string' &&
+      typeof (slot as ChatSlotOption).endsAt === 'string' &&
+      typeof (slot as ChatSlotOption).label === 'string',
+  )
+
+  return slots.length
+    ? { date: value.date, timezone: value.timezone, slots }
+    : null
 }
 
 export const ChatContext = createContext<ChatContextValue | null>(null)
@@ -67,6 +108,7 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({
   const [isExpanded, setIsExpanded] = useState(false)
   const [technicalEvents, setTechnicalEvents] = useState<CodexStreamEvent[]>([])
   const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [slotOptions, setSlotOptions] = useState<ChatSlotOptions | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [showTypingIndicator, setShowTypingIndicator] = useState(false)
   const [initialMessage, initialMessageSetter] = useState('')
@@ -134,6 +176,8 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({
     setIsOpen(false)
     setIsExpanded(false)
   }, [])
+
+  const clearSlotOptions = useCallback(() => setSlotOptions(null), [])
 
   const handleExpand = useCallback(() => {
     setIsExpanded((prev) => !prev)
@@ -220,6 +264,7 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({
           isUser: true,
         },
       ])
+      setSlotOptions(null)
       setTechnicalEvents([])
       setIsLoading(true)
       const controller = new AbortController()
@@ -267,6 +312,15 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({
                       : msg,
                   ),
                 )
+              }
+            },
+            onData: (data) => {
+              if (finished || controller.signal.aborted) {
+                return
+              }
+              const options = readSlotOptions(data)
+              if (options) {
+                setSlotOptions(options)
               }
             },
             onDone: () => {
@@ -327,6 +381,8 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({
   const value = useMemo<ChatContextValue>(
     () => ({
       messages,
+      slotOptions,
+      clearSlotOptions,
       technicalEvents,
       isLoading,
       showTypingIndicator,
@@ -347,6 +403,8 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({
     }),
     [
       messages,
+      slotOptions,
+      clearSlotOptions,
       technicalEvents,
       isLoading,
       showTypingIndicator,

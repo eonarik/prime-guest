@@ -4,8 +4,8 @@ set -eu
 echo "Prime Guest demo: applying migrations"
 npm run db:migrate
 
-echo "Prime Guest demo: seeding demo tenant"
-npm run seed:prime-guest
+echo "Prime Guest demo: refreshing demo tenant"
+npm run seed:prime-guest -- --reset
 
 echo "Prime Guest demo: ensuring administrator"
 printf '%s\n' "${DEMO_ADMIN_PASSWORD:-primeguest-demo}" |

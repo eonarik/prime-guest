@@ -6,7 +6,7 @@ export const FooterStyled = styled.footer`
   margin-top: auto;
   padding: 32px 24px 24px;
   overflow: hidden;
-  border-top: 1px solid rgba(124, 108, 246, 0.16);
+  border-top: 1px solid rgba(124, 58, 237, 0.16);
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.55) 0%,
@@ -26,7 +26,7 @@ export const FooterGlowStyled = styled.div`
   pointer-events: none;
   background: radial-gradient(
     circle at 50% 0%,
-    rgba(124, 108, 246, 0.2),
+    rgba(124, 58, 237, 0.2),
     transparent 70%
   );
 `
@@ -68,10 +68,10 @@ export const FooterBrandStyled = styled.div`
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: #fff;
+    color: ${theme.colors.onPrimary};
     padding: 3px 7px;
     border-radius: 6px;
-    background: linear-gradient(135deg, #7c6cf6, #4f46e5);
+    background: ${theme.backgrounds.gradient};
     box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
   }
 
@@ -95,7 +95,7 @@ export const FooterBrandStyled = styled.div`
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #22c55e;
+    background: ${theme.colors.success};
     box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.14);
     animation: footerPulse 2.8s ease-in-out infinite;
   }
@@ -167,7 +167,7 @@ export const FooterBottomStyled = styled.div`
   max-width: 1328px;
   margin: 32px auto 0;
   padding-top: 20px;
-  border-top: 1px solid rgba(124, 108, 246, 0.12);
+  border-top: 1px solid rgba(124, 58, 237, 0.12);
   font-size: 12px;
   color: ${theme.colors.muted};
 

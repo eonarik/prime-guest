@@ -15,6 +15,12 @@ export const AdminErrorsStyled = styled.section`
   }
   .table-scroll {
     overflow-x: auto;
+    padding: 8px 16px;
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 26px rgba(49, 40, 116, 0.07);
   }
   table {
     width: 100%;
@@ -24,7 +30,7 @@ export const AdminErrorsStyled = styled.section`
   th,
   td {
     padding: 12px;
-    border-bottom: 1px solid ${theme.colors.border};
+    border-bottom: 1px solid rgba(124, 108, 246, 0.14);
     vertical-align: top;
   }
   td:first-child {

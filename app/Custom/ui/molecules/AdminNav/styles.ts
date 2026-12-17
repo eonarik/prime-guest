@@ -26,13 +26,13 @@ export const AdminNavStyled = styled.nav`
   }
 
   a:hover {
-    background: rgb(23 63 46 / 6%);
+    background: ${theme.colors.accentSoft};
     color: ${theme.colors.text.primary};
     text-decoration: none;
   }
 
   a[aria-current='page'] {
-    background: rgb(23 63 46 / 10%);
+    background: rgba(124, 108, 246, 0.14);
     color: ${theme.colors.primary};
   }
 

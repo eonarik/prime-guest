@@ -8,9 +8,14 @@ import { SnackbarProvider } from '../../ui/molecules/Snackbar'
 
 interface AppProps extends React.PropsWithChildren {
   initialApolloState?: NormalizedCacheObject
+  demoMode?: boolean
 }
 
-export const App: React.FC<AppProps> = ({ children, initialApolloState }) => {
+export const App: React.FC<AppProps> = ({
+  children,
+  initialApolloState,
+  demoMode = false,
+}) => {
   const apolloClient = useApollo(initialApolloState, false)
   const { data, loading: userLoading } = useMeQuery({
     client: apolloClient,
@@ -22,7 +27,11 @@ export const App: React.FC<AppProps> = ({ children, initialApolloState }) => {
   return (
     <SnackbarProvider>
       <ApolloProvider client={apolloClient}>
-        <AppContextProvider user={user} userLoading={userLoading}>
+        <AppContextProvider
+          user={user}
+          userLoading={userLoading}
+          demoMode={demoMode}
+        >
           {children}
         </AppContextProvider>
       </ApolloProvider>

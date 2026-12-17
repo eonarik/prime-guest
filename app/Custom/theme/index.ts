@@ -7,110 +7,136 @@ const breakpoints = {
 } as const
 
 const colors = {
-  // Primary colors
-  primary: '#312874',
-  secondary: '#6f6a86',
-  foreground: '#211a3d',
-  background: '#ffffff',
-  muted: '#9ca3af',
-  link: '#5145cd',
-  accent: '#7c6cf6',
-  accentSoft: '#eff0ff',
+  // Бренд (design/prime-guest-design/tokens.css)
+  primary: '#4338CA',
+  primaryHover: '#3730A3',
+  primaryActive: '#312E81',
+  primarySoft: '#EDEFFD',
+  secondary: '#5A5E78',
+  foreground: '#181A38',
+  background: '#FFFFFF',
+  muted: '#5A5E78',
+  link: '#4338CA',
+  accent: '#7C3AED',
+  accentSoft: '#F4EFFE',
+  surfaceDark: '#1E1B4B',
+  onPrimary: '#FFFFFF',
 
   // States
-  success: '#10b981',
-  successBg: '#ecfdf5',
-  error: '#ef4444',
-  errorBg: '#fef2f2',
-  warning: '#f59e0b',
-  warningBg: '#fffbeb',
-  info: '#3b82f6',
-  infoBg: '#eff6ff',
+  success: '#0E9F6E',
+  successBg: '#E5F6EF',
+  successSoft: '#E5F6EF',
+  error: '#DC2626',
+  errorBg: '#FDECEC',
+  danger: '#DC2626',
+  dangerSoft: '#FDECEC',
+  warning: '#D97706',
+  warningBg: '#FCF1E2',
+  warningSoft: '#FCF1E2',
+  info: '#4338CA',
+  infoBg: '#EDEFFD',
 
   // Text
   text: {
-    primary: '#211a3d',
-    secondary: '#6f6a86',
-    disabled: '#9ca3af',
-    light: '#ffffff',
+    primary: '#181A38',
+    secondary: '#5A5E78',
+    disabled: '#9CA3AF',
+    light: '#FFFFFF',
   },
-  textMuted: '#9ca3af',
+  textMuted: '#5A5E78',
 
   // Borders and dividers
-  divider: '#e7e4f4',
-  border: '#e7e4f4',
-  borderHover: '#d6d1ec',
+  divider: '#E3E5F0',
+  border: '#E3E5F0',
+  borderHover: '#C9CDE2',
+  borderStrong: '#C9CDE2',
 
   // Special
-  star: '#fbbf24',
-  starEmpty: '#e5e7eb',
+  star: '#D97706',
+  starEmpty: '#E3E5F0',
 
   // Gray scale (Tailwind)
   gray: {
-    50: '#f9fafb',
-    100: '#f3f4f6',
-    200: '#e5e7eb',
-    300: '#d1d5db',
-    400: '#9ca3af',
-    500: '#6b7280',
-    600: '#4b5563',
+    50: '#F9FAFB',
+    100: '#F3F4F6',
+    200: '#E5E7EB',
+    300: '#D1D5DB',
+    400: '#9CA3AF',
+    500: '#6B7280',
+    600: '#4B5563',
     700: '#374151',
-    800: '#1f2937',
+    800: '#1F2937',
     900: '#111827',
   },
 } as const
 
 const backgrounds = {
-  page: '#f7f7fb',
-  paper: '#ffffff',
-  elevated: '#ffffff',
-  overlay: 'rgba(0, 0, 0, 0.5)',
+  page: '#F6F7FB',
+  paper: '#FFFFFF',
+  elevated: '#FFFFFF',
+  overlay: 'rgba(30, 27, 75, 0.48)',
   glass: 'rgba(255, 255, 255, 0.72)',
+  dark: '#1E1B4B',
+  gradient: 'linear-gradient(135deg, #4338CA 0%, #7C3AED 100%)',
 } as const
 
 export const theme = {
   outline: 'none',
-  font: "'Nunito', Arial, sans-serif",
+  font: "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  fontDisplay: "'Space Grotesk', 'Inter', system-ui, sans-serif",
   colors,
   backgrounds,
   breakpoints,
 
   fontSizes: {
     xs: '12px',
-    sm: '14px',
-    md: '16px',
-    lg: '18px',
+    sm: '13px',
+    md: '15px',
+    lg: '17px',
     xl: '20px',
+    '2xl': '28px',
+    '3xl': 'clamp(34px, 5vw, 48px)',
   },
 
   spacing: {
-    xs: '4px',
+    xxs: '4px',
+    xs: '8px',
+    sm: '12px',
+    md: '16px',
+    lg: '24px',
+    xl: '32px',
+    '2xl': '48px',
+    '3xl': '64px',
+    '4xl': '96px',
+  },
+
+  radii: {
     sm: '8px',
     md: '12px',
     lg: '16px',
     xl: '24px',
-  },
-
-  radii: {
-    sm: '4px',
-    md: '6px',
-    lg: '8px',
-    xl: '16px',
     xxl: '24px',
     full: '9999px',
   },
 
   shadows: {
-    sm: '0 1px 2px rgba(0, 0, 0, 0.05)',
-    md: '0 4px 6px rgba(0, 0, 0, 0.1)',
-    lg: '0 24px 60px rgba(49, 40, 116, 0.14)',
-    focus: '0 0 0 3px rgba(49, 40, 116, 0.18)',
+    xs: '0 1px 2px rgba(24, 26, 56, 0.06)',
+    sm: '0 2px 8px rgba(24, 26, 56, 0.07)',
+    md: '0 10px 30px rgba(24, 26, 56, 0.10)',
+    lg: '0 24px 60px rgba(24, 26, 56, 0.14)',
+    primary: '0 8px 24px rgba(67, 56, 202, 0.28)',
+    accent: '0 8px 24px rgba(124, 58, 237, 0.28)',
+    focus: '0 0 0 3px rgba(67, 56, 202, 0.18)',
   },
 
   transitions: {
-    fast: '0.15s ease',
+    fast: '0.18s ease',
     normal: '0.2s ease',
+    slow: '0.3s ease',
   },
+
+  tapTarget: '44px',
+  container: '1200px',
 
   zIndex: {
     dropdown: 100,

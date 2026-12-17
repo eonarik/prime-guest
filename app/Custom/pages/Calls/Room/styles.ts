@@ -58,8 +58,10 @@ export const CallRoomStyled = styled(CallsStyled)`
   }
   .session-summary div {
     padding: 14px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 12px;
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
   }
   .session-summary dt {
     color: ${theme.colors.text.secondary};
@@ -89,7 +91,7 @@ export const CallRoomStyled = styled(CallsStyled)`
   .session-table th,
   .session-table td {
     padding: 10px 12px;
-    border-bottom: 1px solid ${theme.colors.border};
+    border-bottom: 1px solid rgba(124, 108, 246, 0.14);
     text-align: left;
     vertical-align: top;
   }

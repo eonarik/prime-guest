@@ -4,6 +4,7 @@ export type AgentEvent =
   | { type: 'authenticated'; chatDialogueId: string }
   | { type: 'ready' }
   | { type: 'content'; content: string }
+  | { type: 'data'; data: Record<string, unknown> }
 
 export interface AgentResult {
   id: string

@@ -8,9 +8,10 @@ export const HeaderNavStyled = styled.nav`
   left: 0;
   right: 0;
   padding: 20px 24px 28px;
-  background: ${theme.backgrounds.page};
-  box-shadow: 0 16px 24px #182e2012;
-  border-bottom: 1px solid ${theme.colors.border};
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 16px 34px rgba(49, 40, 116, 0.1);
+  border-bottom: 1px solid rgba(124, 108, 246, 0.16);
   align-items: stretch;
   gap: 6px;
   font-size: 14px;
@@ -82,8 +83,9 @@ export const HeaderStyled = styled.header`
   position: sticky;
   top: 0;
   z-index: 300;
-  background: ${theme.backgrounds.page};
-  border-bottom: 1px solid ${theme.colors.border};
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(124, 108, 246, 0.16);
 
   nav .ai-button {
     padding: 10px 16px;
@@ -133,7 +135,7 @@ export const HeaderStyled = styled.header`
   }
   .feedback-button:hover,
   .signin-link:hover {
-    background: #f3f3f3;
+    background: ${theme.colors.accentSoft};
   }
   .feedback-button:focus-visible,
   .signin-link:focus-visible {
@@ -168,7 +170,7 @@ export const HeaderStyled = styled.header`
   }
   .account-menu summary:hover,
   .account-menu[open] summary {
-    background: #eef1e9;
+    background: ${theme.colors.accentSoft};
   }
   .account-name {
     max-width: 140px;
@@ -183,10 +185,11 @@ export const HeaderStyled = styled.header`
   .account-dropdown {
     padding: 10px;
     margin-top: 8px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 12px;
-    background: white;
-    box-shadow: 0 12px 32px #1d30251a;
+    border: 1px solid rgba(124, 108, 246, 0.2);
+    border-radius: ${theme.radii.xl};
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 40px rgba(49, 40, 116, 0.14);
     min-width: 220px;
     @media (min-width: ${theme.breakpoints.sm}px) {
       position: absolute;
@@ -212,10 +215,10 @@ export const HeaderStyled = styled.header`
     color: ${theme.colors.text.primary};
   }
   .account-dropdown a:hover {
-    background: #eef1e9;
+    background: ${theme.colors.accentSoft};
   }
   .account-dropdown button {
     margin-top: 4px;
-    border-top: 1px solid ${theme.colors.border};
+    border-top: 1px solid rgba(124, 108, 246, 0.14);
   }
 `

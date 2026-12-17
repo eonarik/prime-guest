@@ -256,6 +256,9 @@ export class ChatAgent {
               answer += content
               await write(content)
             },
+            async (data) => {
+              await options.onEvent?.({ type: 'data', data }, context.signal)
+            },
           )
 
           conversation.push({

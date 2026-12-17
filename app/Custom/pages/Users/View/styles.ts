@@ -39,9 +39,11 @@ export const UsersViewGridStyled = styled.div`
 `
 export const UsersViewCardStyled = styled.div`
   padding: 20px;
-  border: 1px solid ${theme.colors.border};
-  border-radius: 14px;
-  background: white;
+  border: 1px solid rgba(124, 108, 246, 0.16);
+  border-radius: ${theme.radii.xl};
+  background: ${theme.backgrounds.glass};
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(49, 40, 116, 0.07);
   display: flex;
   align-items: center;
   flex-wrap: wrap;

@@ -14,11 +14,34 @@ export const CallsStyled = styled.section`
     align-items: center;
     margin: 16px 0;
   }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(124, 108, 246, 0.18);
+    border-radius: ${theme.radii.full};
+    background: ${theme.backgrounds.glass};
+    color: ${theme.colors.primary};
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    transition:
+      border-color ${theme.transitions.fast},
+      transform ${theme.transitions.fast};
+  }
+  nav a:hover {
+    border-color: rgba(124, 108, 246, 0.5);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
   .panel {
-    border: 1px solid ${theme.colors.border};
-    background: ${theme.backgrounds.paper};
+    border: 1px solid rgba(124, 108, 246, 0.18);
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 38px rgba(49, 40, 116, 0.09);
     padding: 20px;
-    border-radius: 16px;
+    border-radius: ${theme.radii.xxl};
     margin: 20px 0;
     min-width: 0;
   }
@@ -40,10 +63,20 @@ export const CallsStyled = styled.section`
   select,
   input:not([type='checkbox']) {
     max-width: 100%;
-    padding: 10px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 8px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid rgba(124, 108, 246, 0.22);
+    border-radius: ${theme.radii.xl};
     font: inherit;
+    transition:
+      border-color ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
+  }
+  select:focus-visible,
+  input:not([type='checkbox']):focus-visible {
+    outline: none;
+    border-color: ${theme.colors.accent};
+    box-shadow: ${theme.shadows.focus};
   }
   label {
     display: block;
@@ -73,6 +106,7 @@ export const CallsStyled = styled.section`
   h1 {
     font-size: clamp(1.8rem, 4vw, 2.8rem);
     margin: 16px 0;
+    color: ${theme.colors.foreground};
   }
   h2 {
     margin: 0 0 14px;
@@ -97,7 +131,7 @@ export const CallsStyled = styled.section`
   input,
   select {
     box-sizing: border-box;
-    background: ${theme.backgrounds.paper};
+    background: rgba(255, 255, 255, 0.82);
     color: ${theme.colors.foreground};
   }
   .eyebrow {
@@ -112,6 +146,24 @@ export const CallsStyled = styled.section`
   .calls-content {
     padding: 12px 0 40px;
     width: 100%;
+    display: grid;
+    gap: 24px;
+  }
+  .page-card {
+    padding: 28px;
+    border-radius: ${theme.radii.xxl};
+    border: 1px solid rgba(124, 108, 246, 0.2);
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 20px 48px rgba(49, 40, 116, 0.1);
+  }
+  .page-card > p {
+    color: ${theme.colors.text.secondary};
+    max-width: 680px;
+  }
+  .page-group {
+    display: grid;
+    gap: 12px;
   }
   .create-room {
     margin: 0 auto 32px;
@@ -120,8 +172,13 @@ export const CallsStyled = styled.section`
     display: flex;
     gap: 16px;
     padding: 20px;
-    background: ${theme.backgrounds.elevated};
-    border-radius: 16px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(239, 240, 255, 0.7)
+    );
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
     margin-top: 24px;
   }
   .call-invite svg {
@@ -137,9 +194,17 @@ export const CallsStyled = styled.section`
   }
   .feature {
     padding: 24px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 20px;
-    background: ${theme.backgrounds.paper};
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xxl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(14px);
+    transition:
+      transform ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
+  }
+  .feature:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(49, 40, 116, 0.12);
   }
   .feature svg {
     color: ${theme.colors.primary};

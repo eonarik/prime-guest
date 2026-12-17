@@ -1,6 +1,3 @@
-import nunito400Url from '@fontsource/nunito/400.css?url'
-import nunito600Url from '@fontsource/nunito/600.css?url'
-import nunito700Url from '@fontsource/nunito/700.css?url'
 import { loadRoot } from './request/rootLoader.server'
 import { requestMiddleware } from './request/context.server'
 import { App as CustomApp } from './Custom/components/AppShell'
@@ -10,9 +7,16 @@ import { HtmlStyled } from './Custom/theme/global'
 import { SeoHeaders, unavailableSeoMeta } from './components/seo/SeoHeaders'
 
 export const links = () => [
-  { rel: 'stylesheet', href: nunito400Url },
-  { rel: 'stylesheet', href: nunito600Url },
-  { rel: 'stylesheet', href: nunito700Url },
+  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+  {
+    rel: 'preconnect',
+    href: 'https://fonts.gstatic.com',
+    crossOrigin: 'anonymous',
+  },
+  {
+    rel: 'stylesheet',
+    href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap',
+  },
 ]
 
 export const middleware = [requestMiddleware]
@@ -49,7 +53,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body>
-        <CustomApp initialApolloState={rootData?.initialApolloState}>
+        <CustomApp
+          initialApolloState={rootData?.initialApolloState}
+          demoMode={rootData?.demoMode}
+        >
           <SiteLayout>{children}</SiteLayout>
         </CustomApp>
         <ScrollRestoration />

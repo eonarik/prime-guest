@@ -13,9 +13,9 @@ export const MessageStyled = styled.div`
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(12px);
   color: ${theme.colors.foreground};
-  border: 1px solid rgba(124, 108, 246, 0.16);
+  border: 1px solid rgba(124, 58, 237, 0.16);
   border-bottom-left-radius: 6px;
-  box-shadow: 0 8px 22px rgba(49, 40, 116, 0.08);
+  box-shadow: 0 8px 22px rgba(67, 56, 202, 0.08);
   ${MarkdownStyled} img {
     max-width: min(100%, 420px);
     max-height: 420px;
@@ -24,11 +24,26 @@ export const MessageStyled = styled.div`
     object-fit: contain;
   }
 
+  animation: chatMessageIn ${theme.transitions.slow};
+
+  @keyframes chatMessageIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
   &[data-user='true'] {
     align-self: flex-end;
-    background: linear-gradient(135deg, #7c6cf6, #4f46e5);
-    color: #fff;
-    border-color: rgba(124, 108, 246, 0.35);
+    background: ${theme.backgrounds.gradient};
+    color: ${theme.colors.onPrimary};
+    border-color: rgba(124, 58, 237, 0.35);
     border-bottom-right-radius: 6px;
     border-bottom-left-radius: 20px;
     box-shadow: 0 10px 26px rgba(79, 70, 229, 0.28);

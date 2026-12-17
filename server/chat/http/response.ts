@@ -39,6 +39,8 @@ export function createChatResponse(
           JSON.stringify({ choices: [{ delta: { content: event.content } }] }),
           runSignal,
         )
+      } else if (event.type === 'data') {
+        await write(JSON.stringify({ primeGuest: event.data }), runSignal)
       }
     },
     finish: async (result) => {

@@ -13,6 +13,6 @@ export const EyebrowStyled = styled.p`
   color: ${theme.colors.secondary};
 
   &[data-tone='light'] {
-    color: #a7f3d0;
+    color: #c4b5fd;
   }
 `

@@ -1,4 +1,5 @@
 import { styled } from '@linaria/react'
+import { theme } from 'app/Custom/theme'
 
 export const SendTransferStyled = styled.div`
   display: flex;
@@ -35,18 +36,22 @@ export const SendTransferLabelStyled = styled.label`
 `
 
 export const SendTransferInputStyled = styled.input`
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(124, 108, 246, 0.22);
+  border-radius: ${theme.radii.xl};
   font-size: 14px;
+  background: rgba(255, 255, 255, 0.82);
 
   &:disabled {
     opacity: 0.6;
-    background: #eee;
+    background: ${theme.colors.gray[100]};
   }
 
-  &:focus {
-    border-color: #007bff;
+  &:focus-visible {
+    outline: none;
+    border-color: ${theme.colors.accent};
+    box-shadow: ${theme.shadows.focus};
   }
 `
 

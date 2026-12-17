@@ -13,9 +13,11 @@ export const AdminChatMessagesStyled = styled.section`
   .message-card {
     min-width: 0;
     padding: 16px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 8px;
-    background: white;
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 26px rgba(49, 40, 116, 0.07);
   }
   .message-meta,
   .message-usage,
@@ -28,7 +30,7 @@ export const AdminChatMessagesStyled = styled.section`
   }
   .message-meta {
     padding-bottom: 12px;
-    border-bottom: 1px solid ${theme.colors.border};
+    border-bottom: 1px solid rgba(124, 108, 246, 0.14);
   }
   .message-usage {
     margin: 12px 0;
@@ -36,9 +38,9 @@ export const AdminChatMessagesStyled = styled.section`
   }
   .usage-summary {
     padding: 16px;
-    background: ${theme.backgrounds.page};
-    border: 1px solid ${theme.colors.border};
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
   }
   .usage-summary strong,
   .usage-summary small {
@@ -57,11 +59,14 @@ export const AdminChatMessagesStyled = styled.section`
   .dialogue {
     margin-top: 32px;
     padding: 16px;
-    border: 1px solid ${theme.colors.border};
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
   }
   .dialogue article {
     margin-top: 20px;
-    border-top: 1px solid ${theme.colors.border};
+    border-top: 1px solid rgba(124, 108, 246, 0.14);
     padding-top: 16px;
   }
   .dialogue > button {

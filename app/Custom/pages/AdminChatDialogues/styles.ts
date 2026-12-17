@@ -13,9 +13,20 @@ export const AdminChatDialoguesStyled = styled.section`
   article {
     min-width: 0;
     padding: 16px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 8px;
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 26px rgba(49, 40, 116, 0.07);
     overflow-wrap: anywhere;
+    transition:
+      transform ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
+  }
+
+  article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(49, 40, 116, 0.12);
   }
 
   .content {

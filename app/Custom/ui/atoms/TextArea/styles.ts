@@ -6,34 +6,35 @@ export const TextAreaStyled = styled.textarea`
   display: block;
   width: 100%;
   min-height: 96px;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border: 1px solid ${theme.colors.border};
-  border-radius: 10px;
+  border-radius: ${theme.radii.md};
   background: ${theme.backgrounds.paper};
   color: ${theme.colors.text.primary};
   font: inherit;
+  font-size: ${theme.fontSizes.md};
   line-height: 1.5;
   resize: vertical;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color ${theme.transitions.fast},
+    box-shadow ${theme.transitions.fast};
 
   &::placeholder {
     color: ${theme.colors.textMuted};
   }
 
   &:hover:not(:disabled) {
-    border-color: ${theme.colors.borderHover};
+    border-color: ${theme.colors.borderStrong};
   }
 
   &:focus-visible {
     border-color: ${theme.colors.primary};
-    box-shadow: 0 0 0 3px rgb(23 63 46 / 15%);
+    box-shadow: ${theme.shadows.focus};
     outline: none;
   }
 
   &:disabled {
-    background: #f2f3ef;
+    background: ${theme.colors.gray[100]};
     opacity: 0.7;
   }
 `

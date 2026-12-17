@@ -1,11 +1,10 @@
 import { styled } from '@linaria/react'
 import { FormStyled } from '../../../ui/atoms/Form'
 import { SelectTriggerStyled } from '../../../ui/atoms/Select/styles'
-import { theme } from 'app/Custom/theme'
 
 export const CallRoomFormStyled = styled(FormStyled)`
   ${SelectTriggerStyled} {
-    background: white;
+    background: rgba(255, 255, 255, 0.82);
   }
 
   .code-actions {
@@ -18,7 +17,7 @@ export const CallRoomFormStyled = styled(FormStyled)`
     gap: 12px;
     margin-top: 14px;
     padding-top: 20px;
-    border-top: 1px solid ${theme.colors.border};
+    border-top: 1px solid rgba(124, 108, 246, 0.16);
   }
 
   @media (min-width: 560px) {

@@ -5,66 +5,96 @@ export const ButtonStyled = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 10px 16px;
+  gap: ${theme.spacing.xs};
+  min-height: ${theme.tapTarget};
+  padding: 0 ${theme.spacing.lg};
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: ${theme.radii.md};
   font: inherit;
-  font-size: 14px;
+  font-size: ${theme.fontSizes.sm};
   line-height: 1.4;
-  font-weight: 700;
-  background: ${theme.colors.primary};
-  color: white;
+  font-weight: 600;
+  white-space: nowrap;
+  background: ${theme.backgrounds.gradient};
+  color: ${theme.colors.onPrimary};
+  box-shadow: ${theme.shadows.primary};
   cursor: pointer;
   transition:
-    background 0.15s,
-    border-color 0.15s,
-    box-shadow 0.15s;
+    transform ${theme.transitions.fast},
+    box-shadow ${theme.transitions.fast},
+    background-color ${theme.transitions.fast},
+    border-color ${theme.transitions.fast},
+    color ${theme.transitions.fast};
+
   &:hover:not(:disabled) {
-    background: #28583f;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(67, 56, 202, 0.36);
   }
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    background: ${theme.colors.primaryActive};
+  }
+  &:focus-visible {
+    outline: 2px solid ${theme.colors.primary};
+    outline-offset: 3px;
+  }
+
   &[data-variant='secondary'] {
-    background: white;
+    background: ${theme.colors.background};
     color: ${theme.colors.text.primary};
-    border-color: ${theme.colors.border};
+    border-color: ${theme.colors.borderStrong};
+    box-shadow: none;
     &:hover:not(:disabled) {
-      background: #f0f3ed;
-      border-color: #a8b7a9;
+      transform: translateY(-2px);
+      border-color: ${theme.colors.primary};
+      color: ${theme.colors.primary};
+      box-shadow: ${theme.shadows.sm};
     }
-  }
-  &[data-variant='danger'] {
-    background: #fff2f1;
-    color: #a52c2c;
-    border-color: #f0c9c5;
-    &:hover:not(:disabled) {
-      background: #ffe3df;
-    }
-  }
-  &[data-variant='warning'] {
-    background: #fff6de;
-    color: #79500a;
-    border-color: #ead7a2;
-  }
-  &[data-variant='success'] {
-    background: #eaf6ed;
-    color: #246a39;
-    border-color: #c5dfcb;
   }
   &[data-variant='ghost'] {
     background: transparent;
-    color: ${theme.colors.text.primary};
+    color: ${theme.colors.primary};
+    box-shadow: none;
     &:hover:not(:disabled) {
-      background: #eef1e9;
+      transform: none;
+      background: ${theme.colors.primarySoft};
+      box-shadow: none;
     }
   }
+  &[data-variant='danger'] {
+    background: ${theme.colors.danger};
+    color: ${theme.colors.onPrimary};
+    box-shadow: none;
+    &:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+  }
+  &[data-variant='warning'] {
+    background: ${theme.colors.warningSoft};
+    color: ${theme.colors.warning};
+    border-color: rgba(217, 119, 6, 0.28);
+    box-shadow: none;
+  }
+  &[data-variant='success'] {
+    background: ${theme.colors.successSoft};
+    color: ${theme.colors.success};
+    border-color: rgba(14, 159, 110, 0.28);
+    box-shadow: none;
+  }
   &[data-size='small'] {
-    min-height: 34px;
-    padding: 6px 12px;
-    font-size: 13px;
+    min-height: 36px;
+    padding: 0 ${theme.spacing.md};
+    font-size: ${theme.fontSizes.xs};
+  }
+  &[data-size='large'] {
+    min-height: 52px;
+    padding: 0 ${theme.spacing.xl};
+    font-size: ${theme.fontSizes.md};
   }
   &:disabled {
-    opacity: 0.55;
+    opacity: 0.45;
     cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
   }
 `

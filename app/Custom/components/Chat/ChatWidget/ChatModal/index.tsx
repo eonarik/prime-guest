@@ -4,7 +4,11 @@ import { useDraggable } from 'app/Custom/hooks/useDraggable'
 import {
   ChatWindow,
   ChatHeader,
+  ChatHeaderAvatar,
+  ChatHeaderInfo,
   ChatTitle,
+  ChatSubtitle,
+  ChatOnlineBadge,
   HeaderButtons,
   ExpandButton,
   CloseButton,
@@ -115,7 +119,12 @@ export const ChatModal: React.FC<ChatModalProps> = ({
         data-draggable={isFloating && !isExpanded}
         data-dragging={draggable.isDragging}
       >
-        <ChatTitle>ИИ-помощник</ChatTitle>
+        <ChatHeaderAvatar aria-hidden="true">◈</ChatHeaderAvatar>
+        <ChatHeaderInfo>
+          <ChatTitle>Prime Guest</ChatTitle>
+          <ChatSubtitle>Отвечает за 90 секунд</ChatSubtitle>
+        </ChatHeaderInfo>
+        <ChatOnlineBadge>Онлайн</ChatOnlineBadge>
         <HeaderButtons>
           <ExpandButton aria-label="Изменить размер чата" onClick={onExpand}>
             {isExpanded ? (

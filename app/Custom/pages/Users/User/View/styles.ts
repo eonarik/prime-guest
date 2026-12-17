@@ -11,9 +11,11 @@ export const UserPageViewToolbarStyled = styled.div`
   align-items: center;
   gap: 20px;
   padding: 24px;
-  border: 1px solid ${theme.colors.border};
-  border-radius: 16px;
-  background: white;
+  border: 1px solid rgba(124, 108, 246, 0.18);
+  border-radius: ${theme.radii.xxl};
+  background: ${theme.backgrounds.glass};
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(49, 40, 116, 0.08);
   .profile-heading {
     flex: 1 1 180px;
     min-width: 0;
@@ -32,9 +34,11 @@ export const UserPageViewToolbarStyled = styled.div`
 `
 export const UserPageViewInfoStyled = styled.section`
   padding: 24px;
-  border: 1px solid ${theme.colors.border};
-  border-radius: 16px;
-  background: white;
+  border: 1px solid rgba(124, 108, 246, 0.18);
+  border-radius: ${theme.radii.xxl};
+  background: ${theme.backgrounds.glass};
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(49, 40, 116, 0.08);
   overflow-wrap: anywhere;
   h2 {
     margin: 0 0 16px;

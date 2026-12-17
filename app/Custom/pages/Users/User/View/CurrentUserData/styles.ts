@@ -7,7 +7,7 @@ export const CurrentUserDataRowStyled = styled.div`
   gap: 12px;
   min-width: 0;
   padding: 16px 0;
-  border-top: 1px solid ${theme.colors.border};
+  border-top: 1px solid rgba(124, 108, 246, 0.14);
   .account-icon {
     flex-shrink: 0;
     width: 42px;
@@ -15,7 +15,7 @@ export const CurrentUserDataRowStyled = styled.div`
     display: grid;
     place-items: center;
     border-radius: 12px;
-    background: #f0f3ed;
+    background: ${theme.colors.accentSoft};
   }
   .account-copy {
     flex: 1 1 180px;
@@ -40,9 +40,11 @@ export const CurrentUserDataRowStyled = styled.div`
 `
 export const CurrentUserDataStyled = styled.section`
   padding: 24px;
-  border: 1px solid ${theme.colors.border};
-  border-radius: 16px;
-  background: white;
+  border: 1px solid rgba(124, 108, 246, 0.18);
+  border-radius: ${theme.radii.xxl};
+  background: ${theme.backgrounds.glass};
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(49, 40, 116, 0.08);
   min-width: 0;
   h2 {
     margin: 0 0 8px;

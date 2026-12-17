@@ -7,6 +7,7 @@ export async function* readCompletionStream(
   onToolCalls?: (delta: unknown) => void,
   onUsage?: (usage: unknown) => void,
   onCodexEvent?: (event: CodexStreamEvent) => void,
+  onData?: (data: unknown) => void,
 ): AsyncGenerator<string> {
   const reader = body.getReader()
   const decoder = new TextDecoder()
@@ -32,6 +33,9 @@ export async function* readCompletionStream(
     }
     if ('usage' in value && value.usage) {
       onUsage?.(value.usage)
+    }
+    if ('primeGuest' in value) {
+      onData?.(value.primeGuest)
     }
     onMetadata?.({
       id: 'id' in value && typeof value.id === 'string' ? value.id : undefined,

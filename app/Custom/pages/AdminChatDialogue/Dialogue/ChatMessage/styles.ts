@@ -29,9 +29,10 @@ export const ChatMessageToolbarStyled = styled.div`
 export const ChatMessageStyled = styled.article`
   margin-top: 20px;
   padding: 20px;
-  border: 1px solid ${theme.colors.border};
-  border-radius: 12px;
-  background: ${theme.backgrounds.paper};
+  border: 1px solid rgba(124, 108, 246, 0.16);
+  border-radius: ${theme.radii.xl};
+  background: ${theme.backgrounds.glass};
+  backdrop-filter: blur(12px);
 
   .page-url {
     overflow-wrap: anywhere;

@@ -16,15 +16,17 @@ export const AdminLeadsStyled = styled.section`
     align-items: center;
     min-height: 44px;
     padding: 0 14px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 999px;
+    border: 1px solid rgba(124, 108, 246, 0.18);
+    border-radius: ${theme.radii.full};
+    background: ${theme.backgrounds.glass};
+    backdrop-filter: blur(12px);
     color: ${theme.colors.text.secondary};
     font-weight: 600;
     text-decoration: none;
   }
 
   .view-tabs a:hover {
-    border-color: ${theme.colors.borderHover};
+    border-color: rgba(124, 108, 246, 0.5);
     color: ${theme.colors.text.primary};
     text-decoration: none;
   }
@@ -92,7 +94,7 @@ export const AdminLeadsStyled = styled.section`
   }
 
   [role='alert'] {
-    color: #a52424;
+    color: ${theme.colors.danger};
   }
 
   .lead-search {
@@ -140,11 +142,20 @@ export const AdminLeadsStyled = styled.section`
   .kanban-card {
     margin-bottom: 8px;
     padding: 10px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 6px;
-    background: #fff;
+    border: 1px solid rgba(124, 108, 246, 0.16);
+    border-radius: ${theme.radii.xl};
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 20px rgba(49, 40, 116, 0.06);
     cursor: grab;
     overflow-wrap: anywhere;
+    transition:
+      transform ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
+  }
+
+  .kanban-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(49, 40, 116, 0.1);
   }
 
   .kanban-card p {

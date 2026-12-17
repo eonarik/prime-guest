@@ -10,6 +10,7 @@ import { readCompletionStream } from './completionStream'
 export type StreamCallbacks = {
   onEvent?: (event: CodexStreamEvent) => void
   onChunk: (text: string) => void
+  onData?: (data: unknown) => void
   onDone: () => void
   onError: (error: Error) => void
 }
@@ -99,6 +100,7 @@ export async function sendMessageStream(
       undefined,
       undefined,
       callbacks.onEvent,
+      callbacks.onData,
     )) {
       callbacks.onChunk(text)
     }

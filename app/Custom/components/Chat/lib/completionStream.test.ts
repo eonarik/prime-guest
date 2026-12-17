@@ -48,3 +48,36 @@ it('сохраняет исходную ошибку провайдера для
     cause,
   })
 })
+
+it('передаёт структурированные слоты Prime Guest отдельным событием', async () => {
+  const payload = {
+    kind: 'slots',
+    date: '2026-12-18',
+    timezone: 'Europe/Moscow',
+    slots: [],
+  }
+
+  const source = `data: ${JSON.stringify({ primeGuest: payload })}\n\ndata: [DONE]\n\n`
+  const bytes = new TextEncoder().encode(source)
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(bytes)
+      controller.close()
+    },
+  })
+
+  const received: unknown[] = []
+
+  for await (const _ of readCompletionStream(
+    stream,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    (data) => received.push(data),
+  )) {
+    // Текстовых чанков в этом событии нет.
+  }
+
+  expect(received).toEqual([payload])
+})

@@ -3,12 +3,14 @@ import { logDevError } from '../../../errorLogging'
 import type { AgentContext, AgentStorage } from '../context'
 import type { StoredMessage } from '../../storage'
 import type { ToolCall } from '../../types'
+import { slotPayload } from './slotData'
 
 export async function executeTool<S extends AgentStorage>(
   call: ToolCall,
   message: StoredMessage,
   context: AgentContext<S>,
   onContent: (content: string) => Promise<void>,
+  onData?: (data: Record<string, unknown>) => Promise<void>,
 ): Promise<string> {
   const { storage, chatDialogueId } = context
   await storage.append(chatDialogueId, {
@@ -63,6 +65,10 @@ export async function executeTool<S extends AgentStorage>(
       2,
     ),
   })
+  const slots = slotPayload(call.function.name, result)
+  if (slots && onData) {
+    await onData(slots)
+  }
   if (context.signal.aborted) {
     throw new Error('Request cancelled')
   }

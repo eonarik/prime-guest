@@ -5,14 +5,15 @@ export const FeatureCardStyled = styled.article`
   position: relative;
   min-width: 0;
   border: 1px solid ${theme.colors.divider};
-  border-radius: 20px;
+  border-radius: ${theme.radii.lg};
   background: ${theme.backgrounds.paper};
-  box-shadow: 0 10px 30px rgba(32, 55, 44, 0.05);
+  box-shadow: ${theme.shadows.sm};
   transition:
     transform ${theme.transitions.normal},
     box-shadow ${theme.transitions.normal},
     border-color ${theme.transitions.normal};
   overflow: hidden;
+  height: 100%;
 
   &::before {
     content: '';
@@ -20,14 +21,14 @@ export const FeatureCardStyled = styled.article`
     inset: 0 auto auto 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, #10b981, #34d399, #fbbf24);
+    background: ${theme.backgrounds.gradient};
     opacity: 0;
     transition: opacity ${theme.transitions.normal};
   }
 
   &:hover {
     transform: translateY(-3px);
-    border-color: rgba(23, 63, 46, 0.24);
+    border-color: rgba(67, 56, 202, 0.28);
     box-shadow: ${theme.shadows.lg};
   }
 
@@ -36,19 +37,35 @@ export const FeatureCardStyled = styled.article`
   }
 
   &[data-tone='amber']::before {
-    background: linear-gradient(90deg, #f59e0b, #fbbf24, #fcd34d);
+    background: linear-gradient(
+      90deg,
+      ${theme.colors.accent},
+      ${theme.colors.primary}
+    );
   }
 
   &[data-tone='blue']::before {
-    background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+    background: linear-gradient(
+      90deg,
+      ${theme.colors.primary},
+      ${theme.colors.accent}
+    );
   }
 
   &[data-tone='rose']::before {
-    background: linear-gradient(90deg, #f43f5e, #fb7185, #fda4af);
+    background: linear-gradient(
+      90deg,
+      ${theme.colors.accent},
+      ${theme.colors.primary}
+    );
   }
 
   &[data-tone='violet']::before {
-    background: linear-gradient(90deg, #8b5cf6, #a78bfa, #c4b5fd);
+    background: linear-gradient(
+      90deg,
+      ${theme.colors.accent},
+      ${theme.colors.primary}
+    );
   }
 
   .inner {

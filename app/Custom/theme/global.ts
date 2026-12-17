@@ -6,19 +6,19 @@ export const HtmlStyled = styled.html`
   color: ${theme.colors.foreground};
   background:
     radial-gradient(
-      1200px 680px at 50% -18%,
-      rgba(124, 108, 246, 0.16),
-      transparent 62%
+      1100px 620px at 50% -16%,
+      rgba(67, 56, 202, 0.1),
+      transparent 64%
     ),
     radial-gradient(
-      980px 560px at 104% 4%,
-      rgba(56, 189, 248, 0.1),
-      transparent 58%
+      820px 520px at 106% 2%,
+      rgba(124, 58, 237, 0.09),
+      transparent 60%
     ),
     radial-gradient(
-      900px 620px at -6% 108%,
-      rgba(167, 139, 250, 0.12),
-      transparent 58%
+      760px 560px at -6% 106%,
+      rgba(124, 58, 237, 0.07),
+      transparent 60%
     ),
     ${theme.backgrounds.page};
   background-attachment: fixed;
@@ -27,7 +27,7 @@ export const HtmlStyled = styled.html`
   -webkit-font-smoothing: antialiased;
   scroll-padding-top: 112px;
   ::selection {
-    background: rgba(124, 108, 246, 0.22);
+    background: rgba(124, 58, 237, 0.2);
     color: ${theme.colors.primary};
   }
   body {
@@ -43,6 +43,16 @@ export const HtmlStyled = styled.html`
   :where(h1, h2, h3, h4, p, ul) {
     margin: 0;
     padding: 0;
+  }
+  :where(h1, h2, h3, h4) {
+    font-family: ${theme.fontDisplay};
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid ${theme.colors.primary};
+    outline-offset: 2px;
   }
   button,
   input,

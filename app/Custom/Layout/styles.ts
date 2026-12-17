@@ -49,18 +49,22 @@ export const CustomLayoutStyled = styled.div`
     justify-content: center;
     gap: 10px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: ${theme.radii.full};
     padding: 14px 20px;
-    background: ${theme.colors.primary};
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
     color: #fff;
     font-size: 14px;
     font-weight: 700;
     line-height: 1.4;
-    transition: background 0.2s;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    transition:
+      transform ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
     text-decoration: none;
   }
   .ai-button:hover {
-    background: #28583f;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.34);
     text-decoration: none;
   }
   .skip-link {

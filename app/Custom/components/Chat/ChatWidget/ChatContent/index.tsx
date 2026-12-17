@@ -7,10 +7,15 @@ import {
   QuickReplyButton,
   WelcomeMessage,
   TypingIndicator,
+  ChatPrivacyNote,
 } from '../styles'
 import { ChatInputForm } from '../ChatInputForm'
-import { useChatContext } from '../context'
+import { useChatContext, type ChatSlotOption } from '../context'
 import { ChatMessageMemo } from '../ChatMessage'
+import {
+  SlotPicker,
+  formatSlotRequest,
+} from 'app/Custom/ui/molecules/SlotPicker'
 
 const quickReplies = ['Хочу демо', 'Нужна консультация', 'Узнать цену'] as const
 
@@ -20,6 +25,8 @@ export const ChatContent: React.FC = () => {
     welcomeTitle,
     welcomeText,
     showTypingIndicator,
+    slotOptions,
+    clearSlotOptions,
     submitMessage,
     isLoading,
   } = useChatContext()
@@ -27,6 +34,19 @@ export const ChatContent: React.FC = () => {
   const messagesContainerRef = useRef<HTMLDivElement>(null)
 
   const handleQuickReply = (reply: string) => () => submitMessage(reply)
+
+  const handleSlotSelect = useCallback(
+    (slot: ChatSlotOption) => {
+      if (!slotOptions) {
+        return
+      }
+      clearSlotOptions()
+      void submitMessage(
+        formatSlotRequest(slotOptions.date, slotOptions.timezone, slot.label),
+      )
+    },
+    [clearSlotOptions, slotOptions, submitMessage],
+  )
 
   const scrolledMessageIdsRef = useRef(new Set<string>())
   const scrollAnimationRef = useRef<number | null>(null)
@@ -141,6 +161,14 @@ export const ChatContent: React.FC = () => {
               text={msg.text}
             />
           ))}
+          {slotOptions && (
+            <SlotPicker
+              date={slotOptions.date}
+              timezone={slotOptions.timezone}
+              slots={slotOptions.slots}
+              onSelect={handleSlotSelect}
+            />
+          )}
           {showTypingIndicator && (
             <TypingIndicator>
               <span />
@@ -171,6 +199,10 @@ export const ChatContent: React.FC = () => {
 
       <ChatInputContainer data-testid="chat-footer">
         <ChatInputForm />
+        <ChatPrivacyNote>
+          Prime Guest обрабатывает данные в соответствии с политикой
+          конфиденциальности
+        </ChatPrivacyNote>
       </ChatInputContainer>
     </ChatContentContainer>
   )

@@ -6,10 +6,12 @@ export const SignInPageStyled = styled.section`
   width: calc(100% - 32px);
   max-width: 460px;
   margin: 40px auto;
-  padding: 24px;
-  border: 1px solid ${theme.colors.border};
-  border-radius: 16px;
-  background: ${theme.backgrounds.paper};
+  padding: 28px;
+  border: 1px solid rgba(124, 108, 246, 0.22);
+  border-radius: ${theme.radii.xxl};
+  background: ${theme.backgrounds.glass};
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 24px 60px rgba(49, 40, 116, 0.12);
   h1 {
     margin: 0 0 12px;
   }
@@ -26,7 +28,7 @@ export const SignInPageStyled = styled.section`
 export const SignInRegistrationStyled = styled.div`
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 1px solid ${theme.colors.border};
+  border-top: 1px solid rgba(124, 108, 246, 0.16);
   text-align: center;
 
   > p {
@@ -42,14 +44,19 @@ export const SignInRegistrationStyled = styled.div`
     width: 100%;
     min-height: 46px;
     padding: 10px 16px;
-    border: 1px solid ${theme.colors.primary};
-    border-radius: 10px;
+    border: 1px solid rgba(124, 108, 246, 0.35);
+    border-radius: ${theme.radii.full};
     color: ${theme.colors.primary};
     font-weight: 700;
+    background: rgba(255, 255, 255, 0.6);
     text-decoration: none;
+    transition:
+      border-color ${theme.transitions.fast},
+      background ${theme.transitions.fast};
 
     &:hover {
-      background: #f0f3ed;
+      border-color: ${theme.colors.accent};
+      background: ${theme.colors.accentSoft};
     }
   }
 `

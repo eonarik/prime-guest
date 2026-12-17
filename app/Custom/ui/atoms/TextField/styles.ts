@@ -10,13 +10,31 @@ export const TextFieldStyled = styled.span`
   input {
     width: 100%;
     box-sizing: border-box;
-    min-height: 46px;
-    padding: 12px 14px;
+    min-height: ${theme.tapTarget};
+    padding: 11px 14px;
     border: 1px solid ${theme.colors.border};
-    border-radius: 10px;
-    background: white;
+    border-radius: ${theme.radii.md};
+    background: ${theme.backgrounds.paper};
     color: ${theme.colors.text.primary};
     font: inherit;
+    font-size: ${theme.fontSizes.md};
+    transition:
+      border-color ${theme.transitions.fast},
+      box-shadow ${theme.transitions.fast};
+  }
+
+  input::placeholder {
+    color: ${theme.colors.textMuted};
+  }
+
+  input:hover:not(:disabled) {
+    border-color: ${theme.colors.borderStrong};
+  }
+
+  input:focus-visible {
+    border-color: ${theme.colors.primary};
+    box-shadow: ${theme.shadows.focus};
+    outline: none;
   }
 
   &&&& input {
@@ -33,8 +51,16 @@ export const TextFieldStyled = styled.span`
   }
 
   input:disabled {
-    background: #f2f3ef;
+    background: ${theme.colors.gray[100]};
     opacity: 0.7;
+  }
+
+  input[type='search'] {
+    appearance: none;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    cursor: pointer;
   }
 
   && > button {
@@ -45,7 +71,7 @@ export const TextFieldStyled = styled.span`
     width: 46px;
     min-height: 0;
     padding: 0;
-    border-radius: 0 9px 9px 0;
+    border-radius: 0 ${theme.radii.md} ${theme.radii.md} 0;
 
     [data-icon='action'] {
       display: none;

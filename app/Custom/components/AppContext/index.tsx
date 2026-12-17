@@ -7,6 +7,7 @@ import type { MeQuery } from 'app/gql/generated'
 export type AppContextValue = {
   user: MeQuery['me']
   userLoading: boolean
+  demoMode?: boolean
   calls: CallsContextValue
   isFeedbackOpen: boolean
   openFeedback: () => void
@@ -18,11 +19,13 @@ export const Context = React.createContext<AppContextValue | null>(null)
 type AppContextProviderProps = React.PropsWithChildren<{
   user: AppContextValue['user']
   userLoading: boolean
+  demoMode?: boolean
 }>
 
 export const AppContextProvider: React.FC<AppContextProviderProps> = ({
   user,
   userLoading,
+  demoMode,
   children,
 }) => {
   const calls = useCalls()
@@ -33,12 +36,21 @@ export const AppContextProvider: React.FC<AppContextProviderProps> = ({
     return {
       user,
       userLoading,
+      demoMode,
       calls,
       isFeedbackOpen,
       openFeedback,
       closeFeedback,
     }
-  }, [user, userLoading, calls, isFeedbackOpen, openFeedback, closeFeedback])
+  }, [
+    user,
+    userLoading,
+    demoMode,
+    calls,
+    isFeedbackOpen,
+    openFeedback,
+    closeFeedback,
+  ])
 
   return (
     <Context.Provider value={context}>

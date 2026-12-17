@@ -23,9 +23,11 @@ export const GetReferrerTokenRowStyled = styled.div`
 
 export const GetReferrerTokenStyled = styled.section`
   padding: 24px;
-  border: 1px solid ${theme.colors.border};
-  border-radius: 16px;
-  background: white;
+  border: 1px solid rgba(124, 108, 246, 0.18);
+  border-radius: ${theme.radii.xxl};
+  background: ${theme.backgrounds.glass};
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(49, 40, 116, 0.08);
   h2 {
     margin: 0;
     font-size: 18px;

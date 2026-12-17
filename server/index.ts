@@ -1,6 +1,8 @@
 import './env'
 import { setupCallSignaling } from './schema/types/CallRoom/helpers/setupCallSignaling'
 import { getDatabase, migrateDatabase } from './database'
+import { isDemoMode } from './demo'
+import { seedPrimeGuestDemo } from './primeGuest/demoSeed'
 import express, { type ErrorRequestHandler } from 'express'
 import { logDevError } from './errorLogging'
 import { setupChat } from './chat'
@@ -76,6 +78,9 @@ function setupShutdown(server: ReturnType<typeof createServer>) {
 
 async function startServer() {
   await migrateDatabase(db)
+  if (isDemoMode()) {
+    await seedPrimeGuestDemo(db)
+  }
   await db.raw('SELECT 1')
   const app = express()
   app.set('trust proxy', true)

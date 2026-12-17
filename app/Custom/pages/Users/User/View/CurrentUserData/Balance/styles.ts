@@ -1,4 +1,5 @@
 import { styled } from '@linaria/react'
+import { theme } from 'app/Custom/theme'
 
 export const BalanceStyled = styled.div`
   display: flex;
@@ -23,13 +24,21 @@ export const BalanceFormStyled = styled.div`
 `
 
 export const BalanceInputStyled = styled.input`
-  padding: 6px 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid rgba(124, 108, 246, 0.22);
+  border-radius: ${theme.radii.xl};
   width: 120px;
+  background: rgba(255, 255, 255, 0.82);
 
   &:disabled {
     opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: ${theme.colors.accent};
+    box-shadow: ${theme.shadows.focus};
   }
 `
 
