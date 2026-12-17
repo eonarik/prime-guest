@@ -1,4 +1,4 @@
-import { UserLink } from 'app/Custom/components/Link/User'
+import { UserLink } from 'app/Custom/ui/molecules/UserLink'
 import { ChatMessageFragment, useUserQuery } from 'app/gql/generated'
 import React from 'react'
 import { ChatMessageRole } from '../ChatMessageRole'

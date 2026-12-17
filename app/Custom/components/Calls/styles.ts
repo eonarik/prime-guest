@@ -1,6 +1,6 @@
 import { styled } from '@linaria/react'
 import { theme } from 'app/Custom/theme'
-import { ButtonStyled } from '../Button/styles'
+import { ButtonStyled } from '../../ui/atoms/Button/styles'
 export const CallsStyled = styled.section`
   box-sizing: border-box;
   width: 100%;

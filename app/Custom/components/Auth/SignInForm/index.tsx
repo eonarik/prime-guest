@@ -1,4 +1,4 @@
-import { TextField } from '../../controls/TextField'
+import { TextField } from '../../../ui/atoms/TextField'
 import React, { useCallback, useId, useRef, useState } from 'react'
 import {
   Controller,
@@ -9,7 +9,7 @@ import {
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useApolloClient } from '@apollo/client/react'
 import { useSigninMutation, type SigninMutation } from 'app/gql/generated'
-import { Button } from '../../Button'
+import { Button } from '../../../ui/atoms/Button'
 import { SignInFormData } from './interfaces'
 import { signInSchema } from './schema'
 import { SignInFormStyled } from './styles'

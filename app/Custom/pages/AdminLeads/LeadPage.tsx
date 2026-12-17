@@ -1,6 +1,8 @@
 import type React from 'react'
 import { Link, useParams } from 'react-router'
+import { signinLink } from 'app/Custom/components/Auth/helpers/signinLink'
 import { useAppContext } from 'app/Custom/components/AppContext'
+import { AdminNav } from 'app/Custom/ui/molecules/AdminNav'
 import { LeadDetail } from './LeadDetail'
 import { AdminLeadsStyled } from './styles'
 
@@ -9,22 +11,26 @@ export const AdminLeadPage: React.FC = () => {
   const { user, userLoading = true } = useAppContext() ?? {}
   return (
     <AdminLeadsStyled>
-      <h1 tabIndex={-1}>Карточка лида</h1>
       {userLoading ? (
-        <p role="status">Проверка доступа…</p>
+        <>
+          <h1 tabIndex={-1}>Карточка лида</h1>
+          <p role="status">Проверка доступа…</p>
+        </>
       ) : user?.sudo === true ? (
         <>
-          <nav aria-label="Навигация по админке">
-            <Link to="/admin-panel">Админка</Link>
-            <Link to="/admin-panel/leads">Лиды</Link>
-          </nav>
+          <AdminNav />
           <LeadDetail leadId={leadId} />
         </>
       ) : (
-        <p>
-          Доступ разрешён только администраторам.{' '}
-          {!user && <Link to="/signin">Войти</Link>}
-        </p>
+        <>
+          <h1 tabIndex={-1}>Карточка лида</h1>
+          <p>
+            Доступ разрешён только администраторам.{' '}
+            {!user && (
+              <Link to={signinLink(`/admin-panel/leads/${leadId}`)}>Войти</Link>
+            )}
+          </p>
+        </>
       )}
     </AdminLeadsStyled>
   )

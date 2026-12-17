@@ -1,7 +1,10 @@
 import type React from 'react'
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
+import { SelectField } from 'app/Custom/ui/atoms/SelectField'
+import { TextArea } from 'app/Custom/ui/atoms/TextArea'
+import { Field } from 'app/Custom/ui/molecules/Field'
 import {
   LeadEventType,
   LeadStatus,
@@ -142,7 +145,7 @@ const LeadContent: React.FC<{
       <p>
         <Link to="/admin-panel/leads">← Ко всем лидам</Link>
       </p>
-      <h2>{lead.name || 'Без имени'}</h2>
+      <h1 tabIndex={-1}>{lead.name || 'Без имени'}</h1>
       <p>
         Статус: <strong>{LEAD_STATUS_LABELS[lead.status]}</strong> · Создан:{' '}
         {formatDate(lead.createdAt)}
@@ -159,7 +162,7 @@ const LeadContent: React.FC<{
         <span>Профиль: {lead.businessProfile?.name ?? '—'}</span>
       </div>
       <h3>Саммари</h3>
-      <textarea
+      <TextArea
         value={summary}
         onChange={onSummaryChange}
         rows={4}
@@ -181,11 +184,11 @@ const LeadContent: React.FC<{
       )}
       {actionError && <p role="alert">{actionError}</p>}
       <div className="lead-actions">
-        <label>
-          Статус{' '}
-          <select
+        <Field label="Статус">
+          <SelectField
             value={lead.status}
             disabled={updateState.loading}
+            aria-label="Статус лида"
             onChange={onStatusChange}
             data-testid="lead-status-select"
           >
@@ -194,13 +197,13 @@ const LeadContent: React.FC<{
                 {LEAD_STATUS_LABELS[status as LeadStatus]}
               </option>
             ))}
-          </select>
-        </label>
-        <label>
-          Менеджер{' '}
-          <select
+          </SelectField>
+        </Field>
+        <Field label="Менеджер">
+          <SelectField
             value={lead.assignedTo?.id ?? ''}
             disabled={updateState.loading}
+            aria-label="Менеджер лида"
             onChange={onAssigneeChange}
             data-testid="lead-assignee-select"
           >
@@ -210,11 +213,11 @@ const LeadContent: React.FC<{
                 {manager.fullname || manager.username || manager.id}
               </option>
             ))}
-          </select>
-        </label>
+          </SelectField>
+        </Field>
       </div>
       <h3>Заметка</h3>
-      <textarea
+      <TextArea
         value={note}
         onChange={onNoteChange}
         rows={3}
@@ -265,12 +268,22 @@ export const LeadDetail: React.FC<{ leadId: string }> = ({ leadId }) => {
   })
 
   if (loading) {
-    return <p role="status">Загрузка лида…</p>
+    return (
+      <>
+        <h1 tabIndex={-1}>Карточка лида</h1>
+        <p role="status">Загрузка лида…</p>
+      </>
+    )
   }
 
   const lead = data?.lead
   if (error || !lead) {
-    return <p role="alert">Не удалось загрузить лид</p>
+    return (
+      <>
+        <h1 tabIndex={-1}>Карточка лида</h1>
+        <p role="alert">Не удалось загрузить лид</p>
+      </>
+    )
   }
 
   return <LeadContent lead={lead} onChanged={refetch} />

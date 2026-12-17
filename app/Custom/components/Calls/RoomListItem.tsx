@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 import type { CallRoomNoNestingFragment } from 'app/gql/generated'
 import { useCallRoomMutations } from './hooks/useCallRoomMutations'
 import { useCallNotifications } from './hooks/useCallNotifications'
-import { Button } from '../Button'
+import { Button } from '../../ui/atoms/Button'
 import { CallRoomForm } from './RoomForm'
 
 type RoomAction = 'settings' | 'close' | 'delete' | null

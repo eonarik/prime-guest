@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { useSearchParams } from 'react-router'
-import { Button } from 'app/Custom/components/Button'
-import { Pagination } from 'app/Custom/components/Pagination'
+import { Button } from 'app/Custom/ui/atoms/Button'
+import { Pagination } from 'app/Custom/ui/molecules/Pagination'
 import { MessageRow } from './MessageRow'
 import {
   ChatSortOrder,

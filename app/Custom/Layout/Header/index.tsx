@@ -11,9 +11,9 @@ import {
 import { SignOutButton } from '../../components/Auth/SignOutButton'
 import { theme } from '../../theme'
 import { useAppContext } from 'app/Custom/components/AppContext'
-import { UserAvatar } from 'app/Custom/components/UserAvatar'
+import { UserAvatar } from 'app/Custom/ui/atoms/UserAvatar'
 import { CallsHeader } from 'app/Custom/components/Calls/CallsHeader'
-import { SeparatorStyled } from 'app/Custom/components/Separator/styles'
+import { SeparatorStyled } from 'app/Custom/ui/atoms/Separator'
 
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -115,8 +115,13 @@ export const Header: React.FC = () => {
   return (
     <HeaderStyled ref={header}>
       <HeaderInnerStyled>
-        <Link to={'/'} title="На главную" style={{ display: 'contents' }}>
-          <HeaderLogoStyled src="/logo.png" />
+        <Link
+          to={'/'}
+          title="На главную"
+          aria-label="На главную"
+          style={{ display: 'contents' }}
+        >
+          <HeaderLogoStyled src="/logo.png" alt="Prime Guest" />
         </Link>
 
         <HeaderNavStyled

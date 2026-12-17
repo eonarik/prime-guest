@@ -1,4 +1,4 @@
-import { FormStyled } from 'app/Custom/components/Form/styles'
+import { FormStyled } from 'app/Custom/ui/atoms/Form'
 import { styled } from '@linaria/react'
 export const UserEditFormStyled = styled(FormStyled)`
   display: flex;
@@ -9,11 +9,6 @@ export const UserEditFormStyled = styled(FormStyled)`
     display: flex;
     flex-direction: column;
     gap: 6px;
-  }
-  input {
-    padding: 8px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
   }
   fieldset {
     border: 0;

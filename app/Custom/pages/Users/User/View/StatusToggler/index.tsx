@@ -6,7 +6,7 @@ import {
   UserStatusEnum,
   useUpdateUserMutation,
 } from 'app/gql/generated'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 
 type StatusTogglerProps = {
   user: UserFragment

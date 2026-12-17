@@ -1,5 +1,5 @@
 import React from 'react'
-import { Modal } from '../../Modal'
+import { Modal } from '../../../ui/molecules/Modal'
 import { SignInForm } from '../SignInForm'
 import { AuthProviders } from '../AuthProviders'
 

@@ -1,7 +1,7 @@
-import { Textarea } from 'app/Custom/components/controls/Textarea'
+import { TextArea } from 'app/Custom/ui/atoms/TextArea'
 import { ImageGeneratorStyled } from './styles'
 import { useCallback } from 'react'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { useSnackbar } from 'app/Custom/hooks/useSnackbar'
 import { useMutation } from '@apollo/client/react'
 import { ApolloCache } from '@apollo/client'
@@ -94,7 +94,7 @@ export const ImageGenerator: React.FC<ImageGeneratorProps> = ({
     ALLOW_GENERATE_IMAGES &&
     currentUser?.status === UserStatusEnum.ACTIVE && (
       <ImageGeneratorStyled>
-        <Textarea
+        <TextArea
           value={prompt}
           onChange={onChange}
           placeholder="Describe the image to generate..."

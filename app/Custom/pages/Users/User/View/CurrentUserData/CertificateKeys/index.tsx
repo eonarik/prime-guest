@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react'
 import { useApolloClient } from '@apollo/client/react'
 import { MeDocument } from 'app/gql/generated'
 import { KeyRound } from 'lucide-react'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { CurrentUserDataRowStyled } from '../styles'
 
 export const CertificateKeys: React.FC<{ fingerprints: readonly string[] }> = ({

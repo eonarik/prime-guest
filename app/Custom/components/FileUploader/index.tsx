@@ -9,7 +9,7 @@ import {
   LoadingOverlayStyled,
   GeneratorActionsStyled,
 } from './styles'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { ImageGenerator } from './Generator'
 import {
   FileFragment,

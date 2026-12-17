@@ -31,6 +31,7 @@
     "test:search:live": "tsx --test tests/live/webSearch.test.ts",
     "test:agents": "vitest run -c vitest.agents.config.cjs",
     "test:watch": "vitest",
+    "ux:check": "node scripts/ux-check.mjs",
     "test:coverage": "vitest run --coverage",
     "test:integration": "npm run build && vitest run -c vitest.integration.config.cjs",
     "test:integration:watch": "vitest -c vitest.integration.config.cjs",

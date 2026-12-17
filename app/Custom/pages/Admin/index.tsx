@@ -1,6 +1,8 @@
 import type React from 'react'
 import { Link } from 'react-router'
+import { signinLink } from 'app/Custom/components/Auth/helpers/signinLink'
 import { useAppContext } from 'app/Custom/components/AppContext'
+import { AdminNav } from 'app/Custom/ui/molecules/AdminNav'
 import { AdminPageStyled } from './styles'
 
 export const AdminPage: React.FC = () => {
@@ -13,7 +15,8 @@ export const AdminPage: React.FC = () => {
       ) : user?.sudo === true ? (
         <>
           <p className="intro">Управление сайтом</p>
-          <nav aria-label="Разделы админки">
+          <AdminNav />
+          <nav className="section-links" aria-label="Быстрый доступ к разделам">
             <Link className="section-card" to="/admin-panel/leads">
               <span>
                 <strong>Лиды</strong>
@@ -79,7 +82,7 @@ export const AdminPage: React.FC = () => {
       ) : (
         <p>
           Доступ разрешён только администраторам.{' '}
-          {!user && <Link to="/signin">Войти</Link>}
+          {!user && <Link to={signinLink('/admin-panel')}>Войти</Link>}
         </p>
       )}
     </AdminPageStyled>

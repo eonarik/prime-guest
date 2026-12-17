@@ -4,7 +4,7 @@ import {
   TransactionType,
   UserFragment,
 } from 'app/gql/generated'
-import { FormattedDate } from 'app/Custom/components/FormattedDate'
+import { FormattedDate } from 'app/Custom/ui/atoms/FormattedDate'
 import {
   TransactionItemStyled,
   TransactionInfoStyled,
@@ -12,7 +12,7 @@ import {
   TransactionAmountStyled,
 } from './styles'
 import { TransactionTypeComponent } from './TransactionType'
-import { UserLink } from 'app/Custom/components/Link/User'
+import { UserLink } from 'app/Custom/ui/molecules/UserLink'
 
 const getCounterparty = (
   node: TransactionFragment,

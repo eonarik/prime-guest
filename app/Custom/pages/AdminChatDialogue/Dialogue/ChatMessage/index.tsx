@@ -7,7 +7,7 @@ import {
   ChatMessageToolbarStyled,
 } from './styles'
 import { ChatMessageUser } from './User'
-import { SeparatorStyled } from 'app/Custom/components/Separator/styles'
+import { SeparatorStyled } from 'app/Custom/ui/atoms/Separator'
 
 type ChatMessageProps = {
   message: ChatMessageFragment

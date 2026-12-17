@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import { insertImage$, readOnly$ } from '@mdxeditor/editor'
-import { Modal } from 'app/Custom/components/Modal'
+import { Modal } from 'app/Custom/ui/molecules/Modal'
 import { FileUploader } from 'app/Custom/components/FileUploader'
 import { useCellValue, usePublisher } from '@mdxeditor/gurx'
 import { iconComponentFor$ } from '@mdxeditor/editor'

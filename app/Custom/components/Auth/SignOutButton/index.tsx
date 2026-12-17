@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import { useApolloClient } from '@apollo/client/react'
-import { Button } from '../../Button'
+import { Button } from '../../../ui/atoms/Button'
 
 export type SignOutButtonProps = Omit<
   React.ComponentProps<typeof Button>,

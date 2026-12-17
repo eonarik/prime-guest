@@ -4,34 +4,11 @@ import { theme } from 'app/Custom/theme'
 export const AdminAnalyticsStyled = styled.section`
   display: contents;
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin: 16px 0;
-  }
-
   .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 16px;
     margin: 24px 0;
-  }
-
-  .card {
-    padding: 16px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 8px;
-  }
-
-  .card strong {
-    display: block;
-    font-size: 28px;
-    line-height: 1.2;
-  }
-
-  .card span {
-    color: ${theme.colors.textMuted};
   }
 
   .funnel {

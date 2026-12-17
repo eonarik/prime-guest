@@ -1,8 +1,8 @@
-import { Select } from 'app/Custom/components/controls/Select'
+import { Select } from 'app/Custom/ui/atoms/Select'
 import type * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ImageSegmenter } from '@mediapipe/tasks-vision'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { CameraEffectsStyled } from './styles'
 
 type BackgroundEffect = 'none' | 'blur' | 'image'

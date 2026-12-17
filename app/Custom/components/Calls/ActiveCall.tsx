@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import type * as React from 'react'
 
-import { UserAvatar } from '../UserAvatar'
+import { UserAvatar } from '../../ui/atoms/UserAvatar'
 import { useAppContext } from '../AppContext'
 import { KickCallParticipant } from './KickParticipant'
 import type { UserNoNestingFragment } from 'app/gql/generated'

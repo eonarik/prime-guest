@@ -3,7 +3,7 @@ import type { MockLink } from '@apollo/client/testing'
 import { MockedProvider } from '@apollo/client/testing/react'
 import { MemoryRouter } from 'react-router'
 import { AppContextProvider } from 'app/Custom/components/AppContext'
-import { SnackbarProvider } from 'app/Custom/components/Snackbar'
+import { SnackbarProvider } from 'app/Custom/ui/molecules/Snackbar'
 import {
   UserStatusEnum,
   type MeUserFragment,

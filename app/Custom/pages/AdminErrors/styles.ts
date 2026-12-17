@@ -4,9 +4,6 @@ import { theme } from 'app/Custom/theme'
 export const AdminErrorsStyled = styled.section`
   display: contents;
 
-  nav {
-    margin: 16px 0;
-  }
   .toolbar {
     display: flex;
     flex-wrap: wrap;

@@ -1,6 +1,6 @@
 import type * as React from 'react'
 import { useCallback, useState } from 'react'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { useCallRoomSessionsQuery } from 'app/gql/generated'
 
 const DATE_FORMAT = new Intl.DateTimeFormat('ru-RU', {

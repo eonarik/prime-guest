@@ -1,8 +1,8 @@
 import type React from 'react'
 import { useCallback } from 'react'
 import { useSearchParams } from 'react-router'
-import { Button } from 'app/Custom/components/Button'
-import { Pagination } from 'app/Custom/components/Pagination'
+import { Button } from 'app/Custom/ui/atoms/Button'
+import { Pagination } from 'app/Custom/ui/molecules/Pagination'
 import {
   ChatSortOrder,
   useChatDialoguesCountQuery,

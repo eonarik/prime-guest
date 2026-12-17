@@ -1,4 +1,4 @@
-import { TextField } from '../../controls/TextField'
+import { TextField } from '../../../ui/atoms/TextField'
 import React, { useCallback, useId, useRef, useState } from 'react'
 import {
   Controller,
@@ -11,7 +11,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { useSearchParams } from 'react-router'
 import { useApolloClient } from '@apollo/client/react'
 import { useSignupMutation, type SignupMutation } from 'app/gql/generated'
-import { Button } from '../../Button'
+import { Button } from '../../../ui/atoms/Button'
 import { AuthProviders } from '../AuthProviders'
 import { GET_PARAM_REFERRERTOKEN_NAME, type SignUpFormData } from './interfaces'
 import { invitationRequired, signUpSchema } from './schema'

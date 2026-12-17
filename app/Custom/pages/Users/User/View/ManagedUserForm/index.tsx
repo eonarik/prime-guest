@@ -1,5 +1,5 @@
-import { Select } from 'app/Custom/components/controls/Select'
-import { TextField } from 'app/Custom/components/controls/TextField'
+import { Select } from 'app/Custom/ui/atoms/Select'
+import { TextField } from 'app/Custom/ui/atoms/TextField'
 import { lazy, Suspense, useCallback } from 'react'
 import { useController, FormProvider, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -12,8 +12,8 @@ import {
   type UpdateUserMutationVariables,
   type UserFragment,
 } from 'app/gql/generated'
-import { UserAvatar } from 'app/Custom/components/UserAvatar'
-import { Button } from 'app/Custom/components/Button'
+import { UserAvatar } from 'app/Custom/ui/atoms/UserAvatar'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import {
   FileUploader,
   type FileUploaderProps,
@@ -156,16 +156,16 @@ export const ManagedUserForm: React.FC<{
         <fieldset disabled={form.formState.isSubmitting}>
           <label>
             Username
-            <input {...form.register('username')} />
+            <TextField {...form.register('username')} />
           </label>
           <label>
             Full name
-            <input {...form.register('fullname')} />
+            <TextField {...form.register('fullname')} />
           </label>
           {!user && (
             <label>
               Email
-              <input type="email" {...form.register('email')} />
+              <TextField type="email" {...form.register('email')} />
             </label>
           )}
           <label>

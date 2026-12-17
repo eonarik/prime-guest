@@ -12,7 +12,7 @@ export const AdminPageStyled = styled.section`
     color: ${theme.colors.text.secondary};
     margin: 0 0 32px;
   }
-  nav {
+  .section-links {
     display: grid;
     gap: 20px;
   }
@@ -53,7 +53,7 @@ export const AdminPageStyled = styled.section`
     h1 {
       font-size: 40px;
     }
-    nav {
+    .section-links {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

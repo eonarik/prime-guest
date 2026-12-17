@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { useNavigate } from 'react-router'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { ManagedUserForm } from '../User/View/ManagedUserForm'
 import { UserFragment } from 'app/gql/generated'
 import {
@@ -9,12 +9,13 @@ import {
   UsersViewCardStyled,
   UsersViewFiltersFormStyled,
 } from './styles'
-import { SeparatorStyled } from 'app/Custom/components/Separator/styles'
+import { SeparatorStyled } from 'app/Custom/ui/atoms/Separator'
 import { StatusToggler } from '../User/View/StatusToggler'
-import { FormattedDate } from 'app/Custom/components/FormattedDate'
-import { Pagination } from 'app/Custom/components/Pagination'
-import { UserLink, createUserLink } from 'app/Custom/components/Link/User'
+import { FormattedDate } from 'app/Custom/ui/atoms/FormattedDate'
+import { Pagination } from 'app/Custom/ui/molecules/Pagination'
+import { UserLink, createUserLink } from 'app/Custom/ui/molecules/UserLink'
 import { useBoolean } from 'app/Custom/hooks/useBoolean'
+import { TextField } from 'app/Custom/ui/atoms/TextField'
 
 type UsersViewProps = {
   users: UserFragment[]
@@ -47,7 +48,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
       <h1>Пользователи</h1>
       <UsersViewFiltersFormStyled method="get" key={search ?? ''}>
         <label>
-          <input
+          <TextField
             type="search"
             name="q"
             defaultValue={search}

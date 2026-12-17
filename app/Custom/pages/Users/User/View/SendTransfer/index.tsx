@@ -15,7 +15,7 @@ import {
   SendTransferErrorStyled,
   SendTransferSuccessStyled,
 } from './styles'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { Balance } from '../CurrentUserData/Balance'
 import { transactionsRefreshQueriesList } from '../CurrentUserData/Transactions/interfaces'
 

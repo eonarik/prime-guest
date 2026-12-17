@@ -9,15 +9,15 @@ import {
 } from './styles'
 import { ManagedUserForm } from './ManagedUserForm'
 import { UserEditForm } from './Form'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { useAppContext } from 'app/Custom/components/AppContext'
 import { Markdown } from 'app/Custom/components/Markdown'
-import { FormattedDate } from 'app/Custom/components/FormattedDate'
+import { FormattedDate } from 'app/Custom/ui/atoms/FormattedDate'
 import { CurrentUserData } from './CurrentUserData'
 import { SendTransfer } from './SendTransfer'
 import { StatusToggler } from './StatusToggler'
 import { GetReferrerToken } from './GetReferrerToken'
-import { UserAvatar } from 'app/Custom/components/UserAvatar'
+import { UserAvatar } from 'app/Custom/ui/atoms/UserAvatar'
 
 export const UserPageView: React.FC<{
   user: UserFragment | MeUserFragment

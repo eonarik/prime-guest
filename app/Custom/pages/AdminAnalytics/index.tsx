@@ -1,12 +1,15 @@
 import type React from 'react'
 import { Link } from 'react-router'
+import { signinLink } from 'app/Custom/components/Auth/helpers/signinLink'
 import { useAppContext } from 'app/Custom/components/AppContext'
+import { AdminNav } from 'app/Custom/ui/molecules/AdminNav'
 import { usePrimeGuestStatsQuery } from 'app/gql/generated'
+import { MetricCard } from 'app/Custom/ui/molecules/MetricCard'
 import { LEAD_STATUS_LABELS, LEAD_STATUS_ORDER } from '../AdminLeads/statuses'
 import { AdminAnalyticsStyled } from './styles'
 
-function percent(rate: number): string {
-  return `${Math.round(rate * 100)}%`
+function percent(rate: number, hasData = true): string {
+  return hasData ? `${Math.round(rate * 100)}%` : '—'
 }
 
 function duration(minutes: number | null | undefined): string {
@@ -42,38 +45,48 @@ const StatsView: React.FC = () => {
   const counts = new Map(stats.byStatus.map((row) => [row.status, row.count]))
 
   const maxCount = Math.max(1, ...stats.byStatus.map((row) => row.count))
+  const noData = stats.totalLeads === 0
+  const noDataHint = 'Нет данных: пока нет лидов'
 
   return (
     <>
       <div className="cards">
-        <div className="card" data-testid="stat-total">
-          <strong>{stats.totalLeads}</strong>
-          <span>Всего лидов</span>
-        </div>
-        <div className="card" data-testid="stat-conversion">
-          <strong>{percent(stats.conversionRate)}</strong>
-          <span>Конверсия в запись</span>
-        </div>
-        <div className="card" data-testid="stat-autonomy">
-          <strong>{percent(stats.autonomyRate)}</strong>
-          <span>Записей без менеджера</span>
-        </div>
-        <div className="card" data-testid="stat-time">
-          <strong>{duration(stats.averageMinutesToBooking)}</strong>
-          <span>Среднее время до записи</span>
-        </div>
-        <div className="card" data-testid="stat-first-response">
-          <strong>{duration(stats.averageMinutesToFirstResponse)}</strong>
-          <span>Среднее время первого ответа</span>
-        </div>
-        <div className="card" data-testid="stat-cost">
-          <strong>{cost(stats.averageCostPerDialogueUsd)}</strong>
-          <span>
-            {stats.averageCostPerDialogueUsd === null
+        <MetricCard
+          testId="stat-total"
+          value={stats.totalLeads}
+          label="Всего лидов"
+        />
+        <MetricCard
+          testId="stat-conversion"
+          value={percent(stats.conversionRate, !noData)}
+          label="Конверсия в запись"
+          hint={noData ? noDataHint : undefined}
+        />
+        <MetricCard
+          testId="stat-autonomy"
+          value={percent(stats.autonomyRate, !noData)}
+          label="Записей без менеджера"
+          hint={noData ? noDataHint : undefined}
+        />
+        <MetricCard
+          testId="stat-time"
+          value={duration(stats.averageMinutesToBooking)}
+          label="Среднее время до записи"
+        />
+        <MetricCard
+          testId="stat-first-response"
+          value={duration(stats.averageMinutesToFirstResponse)}
+          label="Среднее время первого ответа"
+        />
+        <MetricCard
+          testId="stat-cost"
+          value={cost(stats.averageCostPerDialogueUsd)}
+          label={
+            stats.averageCostPerDialogueUsd === null
               ? 'Стоимость диалога (тариф не задан)'
-              : 'Стоимость диалога'}
-          </span>
-        </div>
+              : 'Стоимость диалога'
+          }
+        />
       </div>
 
       <h2>Воронка по статусам</h2>
@@ -114,16 +127,15 @@ export const AdminAnalyticsPage: React.FC = () => {
         <p role="status">Проверка доступа…</p>
       ) : user?.sudo === true ? (
         <>
-          <nav aria-label="Навигация по админке">
-            <Link to="/admin-panel">Админка</Link>
-            <Link to="/admin-panel/leads">Лиды</Link>
-          </nav>
+          <AdminNav />
           <StatsView />
         </>
       ) : (
         <p>
           Доступ разрешён только администраторам.{' '}
-          {!user && <Link to="/signin">Войти</Link>}
+          {!user && (
+            <Link to={signinLink('/admin-panel/analytics')}>Войти</Link>
+          )}
         </p>
       )}
     </AdminAnalyticsStyled>

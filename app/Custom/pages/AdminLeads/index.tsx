@@ -1,6 +1,8 @@
 import type React from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { signinLink } from 'app/Custom/components/Auth/helpers/signinLink'
 import { useAppContext } from 'app/Custom/components/AppContext'
+import { AdminNav } from 'app/Custom/ui/molecules/AdminNav'
 import { LeadKanban } from './LeadKanban'
 import { LeadList } from './LeadList'
 import { AdminLeadsStyled } from './styles'
@@ -16,9 +18,8 @@ export const AdminLeadsPage: React.FC = () => {
         <p role="status">Проверка доступа…</p>
       ) : user?.sudo === true ? (
         <>
-          <nav aria-label="Навигация по админке">
-            <Link to="/admin-panel">Админка</Link>
-            <Link to="/admin-panel/chat/dialogues">Диалоги чата</Link>
+          <AdminNav />
+          <nav className="view-tabs" aria-label="Вид списка лидов">
             <Link to="/admin-panel/leads" aria-current={view === 'list'}>
               Список
             </Link>
@@ -34,7 +35,7 @@ export const AdminLeadsPage: React.FC = () => {
       ) : (
         <p>
           Доступ разрешён только администраторам.{' '}
-          {!user && <Link to="/signin">Войти</Link>}
+          {!user && <Link to={signinLink('/admin-panel/leads')}>Войти</Link>}
         </p>
       )}
     </AdminLeadsStyled>

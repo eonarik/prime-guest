@@ -4,11 +4,35 @@ import { theme } from 'app/Custom/theme'
 export const AdminLeadsStyled = styled.section`
   display: contents;
 
-  nav {
+  .view-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    margin: 16px 0;
+    gap: 6px;
+    margin: 0 0 16px;
+  }
+
+  .view-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid ${theme.colors.border};
+    border-radius: 999px;
+    color: ${theme.colors.text.secondary};
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .view-tabs a:hover {
+    border-color: ${theme.colors.borderHover};
+    color: ${theme.colors.text.primary};
+    text-decoration: none;
+  }
+
+  .view-tabs a[aria-current='true'] {
+    border-color: ${theme.colors.primary};
+    background: rgb(23 63 46 / 10%);
+    color: ${theme.colors.primary};
   }
 
   .status-filter {
@@ -16,11 +40,6 @@ export const AdminLeadsStyled = styled.section`
     flex-wrap: wrap;
     gap: 8px;
     margin: 16px 0;
-  }
-
-  .status-filter a[aria-current='true'] {
-    font-weight: 700;
-    text-decoration: underline;
   }
 
   .lead-grid {
@@ -57,8 +76,6 @@ export const AdminLeadsStyled = styled.section`
   }
 
   textarea {
-    display: block;
-    width: 100%;
     max-width: 640px;
     margin-bottom: 8px;
   }
@@ -76,10 +93,15 @@ export const AdminLeadsStyled = styled.section`
   }
 
   .lead-search input {
-    min-width: 260px;
-    padding: 8px 12px;
-    border: 1px solid ${theme.colors.border};
-    border-radius: 6px;
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .lead-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 0 0 12px;
   }
 
   .kanban {
@@ -115,6 +137,21 @@ export const AdminLeadsStyled = styled.section`
   .kanban-card p {
     margin: 4px 0 0;
     color: ${theme.colors.textMuted};
+  }
+
+  .kanban-status {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .kanban-status span {
+    display: block;
+    font-size: 12px;
+    color: ${theme.colors.textMuted};
+  }
+
+  .kanban-status select {
+    width: 100%;
   }
 
   .kanban-summary {

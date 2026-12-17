@@ -2,7 +2,7 @@ import { useCallMedia } from '../../../components/Calls/hooks/useCallMedia'
 import { previewMediaId } from '../../../components/Calls/hooks/useCallMedia'
 import type * as React from 'react'
 import { useCallback, useEffect, useState } from 'react'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 
 import { MediaView } from 'app/Custom/components/Calls/MediaView'
 

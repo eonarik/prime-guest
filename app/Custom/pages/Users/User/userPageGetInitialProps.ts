@@ -1,7 +1,7 @@
 import { usersLoaderQueriesEnabled } from '../config'
 import type { LoaderFunctionArgs } from 'react-router'
 import { UserDocument } from 'app/gql/generated'
-import { getInitialProps } from '../../../components/pages/_App/getInitialProps.server'
+import { loadAppShellProps } from '../../../components/AppShell/loadAppShell.server'
 import { getUserQueryVariables } from './helpers'
 export async function userPageGetInitialProps({
   params,
@@ -14,7 +14,7 @@ export async function userPageGetInitialProps({
   if (!usersLoaderQueriesEnabled) {
     return { userId, user: undefined }
   }
-  return getInitialProps(context, async (apolloClient) => {
+  return loadAppShellProps(context, async (apolloClient) => {
     const result = await apolloClient.query({
       query: UserDocument,
       variables: getUserQueryVariables(userId),

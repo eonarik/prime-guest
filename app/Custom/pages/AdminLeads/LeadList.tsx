@@ -1,8 +1,13 @@
 import type React from 'react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { Button } from 'app/Custom/components/Button'
-import { Pagination } from 'app/Custom/components/Pagination'
+import { Button } from 'app/Custom/ui/atoms/Button'
+import { Pagination } from 'app/Custom/ui/molecules/Pagination'
+import { PillLink } from 'app/Custom/ui/atoms/PillLink'
+import { SelectField } from 'app/Custom/ui/atoms/SelectField'
+import { TextField } from 'app/Custom/ui/atoms/TextField'
+import { EmptyState } from 'app/Custom/ui/molecules/EmptyState'
+import { Field } from 'app/Custom/ui/molecules/Field'
 import {
   LeadStatus,
   PrimeGuestSortOrder,
@@ -64,6 +69,7 @@ export const LeadList: React.FC = () => {
 
   const profiles = profilesData?.businessProfiles ?? []
   const managers = managersData?.users ?? []
+  const hasFilters = Boolean(status || profileId || assigneeId)
 
   const { data, loading, error, refetch } = usePrimeGuestLeadsQuery({
     variables: {
@@ -175,7 +181,7 @@ export const LeadList: React.FC = () => {
   return (
     <>
       <form className="lead-search" role="search" onSubmit={submitSearch}>
-        <input
+        <TextField
           type="search"
           name="q"
           placeholder="Имя, контакт или саммари"
@@ -187,9 +193,8 @@ export const LeadList: React.FC = () => {
         {search && <Link to={clearSearchLink()}>Сбросить</Link>}
       </form>
       <nav className="lead-filters" aria-label="Фильтры лидов">
-        <label>
-          Профиль{' '}
-          <select
+        <Field label="Профиль">
+          <SelectField
             value={profileId}
             onChange={onProfileFilterChange}
             data-testid="lead-profile-filter"
@@ -200,11 +205,10 @@ export const LeadList: React.FC = () => {
                 {profile.name}
               </option>
             ))}
-          </select>
-        </label>
-        <label>
-          Менеджер{' '}
-          <select
+          </SelectField>
+        </Field>
+        <Field label="Менеджер">
+          <SelectField
             value={assigneeId}
             onChange={onAssigneeFilterChange}
             data-testid="lead-assignee-filter"
@@ -215,21 +219,21 @@ export const LeadList: React.FC = () => {
                 {manager.fullname || manager.username || manager.id}
               </option>
             ))}
-          </select>
-        </label>
+          </SelectField>
+        </Field>
       </nav>
       <nav className="status-filter" aria-label="Фильтр по статусу">
-        <Link to={statusLink(null)} aria-current={!status}>
+        <PillLink to={statusLink(null)} aria-current={!status}>
           Все
-        </Link>
+        </PillLink>
         {LEAD_STATUS_ORDER.map((value) => (
-          <Link
+          <PillLink
             key={value}
             to={statusLink(value)}
             aria-current={status === value}
           >
             {LEAD_STATUS_LABELS[value as LeadStatus]}
-          </Link>
+          </PillLink>
         ))}
       </nav>
       <Button onClick={refresh} disabled={loading || countLoading}>
@@ -244,7 +248,22 @@ export const LeadList: React.FC = () => {
           <p>
             Всего лидов: <span data-testid="leads-total">{total}</span>
           </p>
-          {total === 0 && <p>Лидов пока нет</p>}
+          {total === 0 &&
+            (search ? (
+              <EmptyState
+                testId="leads-empty-search"
+                message={<>По запросу «{search}» ничего не найдено.</>}
+                action={{ label: 'Сбросить поиск', to: clearSearchLink() }}
+              />
+            ) : hasFilters ? (
+              <EmptyState
+                testId="leads-empty-filters"
+                message="Под выбранные фильтры лидов нет."
+                action={{ label: 'Сбросить фильтры', to: '/admin-panel/leads' }}
+              />
+            ) : (
+              <EmptyState testId="leads-empty" message="Лидов пока нет" />
+            ))}
           {total > 0 && (
             <div className="lead-grid" data-testid="leads-grid">
               {leads.map((lead) => (

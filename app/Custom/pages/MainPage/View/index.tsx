@@ -79,7 +79,7 @@ export const MainPageView: React.FC = () => {
             <button type="button" className="primary" onClick={openChat}>
               Поговорить с агентом <ArrowRight size={18} aria-hidden="true" />
             </button>
-            <Link className="secondary" to="/admin-panel">
+            <Link className="secondary" to="/admin-panel/leads">
               Открыть демо-админку
             </Link>
           </div>

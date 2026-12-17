@@ -7,11 +7,17 @@ import {
   usePrimeGuestLeadsQuery,
   usePrimeGuestUpdateLeadMutation,
 } from 'app/gql/generated'
+import { StatusSelect } from 'app/Custom/ui/molecules/StatusSelect'
 import {
   LEAD_STATUS_LABELS,
   LEAD_STATUS_ORDER,
   parseLeadStatus,
 } from './statuses'
+
+const STATUS_OPTIONS = LEAD_STATUS_ORDER.map((status) => ({
+  value: status,
+  label: LEAD_STATUS_LABELS[status as LeadStatus],
+}))
 
 export const LeadKanban: React.FC = () => {
   const { data, loading, error, refetch } = usePrimeGuestLeadsQuery({
@@ -69,6 +75,24 @@ export const LeadKanban: React.FC = () => {
     [draggingId, move],
   )
 
+  const handleStatusChange = useCallback(
+    (event: React.ChangeEvent<HTMLSelectElement>) => {
+      const leadId = event.currentTarget.dataset.leadId
+      const status = parseLeadStatus(event.currentTarget.value)
+      if (leadId && status) {
+        void move(leadId, status)
+      }
+    },
+    [move],
+  )
+
+  const stopPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLSelectElement>) => {
+      event.stopPropagation()
+    },
+    [],
+  )
+
   if (loading) {
     return <p role="status">Загрузка лидов…</p>
   }
@@ -116,6 +140,18 @@ export const LeadKanban: React.FC = () => {
                   {lead.summary && (
                     <p className="kanban-summary">{lead.summary}</p>
                   )}
+                  <StatusSelect
+                    className="kanban-status"
+                    label="Статус"
+                    ariaLabel={`Статус лида ${lead.name || 'Без имени'}`}
+                    value={lead.status}
+                    options={STATUS_OPTIONS}
+                    disabled={updateState.loading}
+                    testId="kanban-status-select"
+                    leadId={lead.id}
+                    onChange={handleStatusChange}
+                    onPointerDown={stopPointerDown}
+                  />
                 </article>
               ))}
               {columnLeads.length === 0 && (
@@ -128,7 +164,7 @@ export const LeadKanban: React.FC = () => {
       <p role="status">
         {updateState.loading
           ? 'Сохраняем статус…'
-          : 'Перетащите карточку в другой статус'}
+          : 'Перетащите карточку в другой статус или выберите его в карточке'}
       </p>
     </>
   )

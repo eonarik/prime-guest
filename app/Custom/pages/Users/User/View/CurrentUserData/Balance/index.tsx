@@ -14,7 +14,7 @@ import {
   BalanceAddressStyled,
   BalanceStatusStyled,
 } from './styles'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { useSnackbar } from 'app/Custom/hooks/useSnackbar'
 import { transactionsRefreshQueriesList } from '../Transactions/interfaces'
 import { MetaMaskAuth } from 'app/Custom/components/Auth/MetaMaskAuth'

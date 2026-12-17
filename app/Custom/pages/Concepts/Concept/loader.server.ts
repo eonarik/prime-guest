@@ -5,11 +5,11 @@ import {
   type ConceptQuery,
   type ConceptQueryVariables,
 } from '../../../../gql/generated'
-import { getInitialProps } from '../../../components/pages/_App/getInitialProps.server'
+import { loadAppShellProps } from '../../../components/AppShell/loadAppShell.server'
 
 export async function loadConcept({ params, context }: LoaderFunctionArgs) {
   const uri = `/${params['*'] ?? ''}`
-  const props = await getInitialProps(context, async (client) => {
+  const props = await loadAppShellProps(context, async (client) => {
     let result
     try {
       result = await client.query({

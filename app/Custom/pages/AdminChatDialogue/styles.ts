@@ -4,12 +4,6 @@ import { theme } from 'app/Custom/theme'
 export const AdminChatDialogueStyled = styled.section`
   display: contents;
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 24px;
-  }
   code,
   .metadata {
     overflow-wrap: anywhere;

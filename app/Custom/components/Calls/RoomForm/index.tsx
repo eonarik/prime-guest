@@ -1,7 +1,7 @@
 import { useCallNotifications } from '../hooks/useCallNotifications'
 import type { CallRoomFormData } from '../interfaces'
 import { AccessSelect } from './AccessSelect'
-import { TextField } from '../../controls/TextField'
+import { TextField } from '../../../ui/atoms/TextField'
 import { useCallback } from 'react'
 import type * as React from 'react'
 import { useId } from 'react'
@@ -12,7 +12,7 @@ import {
   type ControllerProps,
 } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { Button } from '../../Button'
+import { Button } from '../../../ui/atoms/Button'
 import { CallRoomFormStyled } from './styles'
 import { callRoomSchema } from './schema'
 export const CallRoomForm: React.FC<{

@@ -1,0 +1,1 @@
+export { FormStyled } from './styles'

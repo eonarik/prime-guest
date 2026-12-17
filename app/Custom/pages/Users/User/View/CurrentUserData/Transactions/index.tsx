@@ -7,7 +7,7 @@ import {
   TransactionsListStyled,
   TransactionsEmptyStyled,
 } from './styles'
-import { Pagination } from 'app/Custom/components/Pagination'
+import { Pagination } from 'app/Custom/ui/molecules/Pagination'
 import { Transaction } from './Transaction'
 
 const PAGE_SIZE = 10

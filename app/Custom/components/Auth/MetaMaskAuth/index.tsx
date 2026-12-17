@@ -6,7 +6,7 @@ import {
   useEthAccountNonceMutation,
 } from 'app/gql/generated'
 import { MetaMaskAuthStyled } from './styles'
-import { Button } from '../../Button'
+import { Button } from '../../../ui/atoms/Button'
 
 declare global {
   interface Window {

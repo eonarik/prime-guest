@@ -21,7 +21,7 @@ vi.mock('../../components/Chat/hooks/useOpenChatWithMessage', () => ({
 vi.mock('../../components/Auth/SignOutButton', () => ({
   SignOutButton: () => null,
 }))
-vi.mock('app/Custom/components/UserAvatar', () => ({ UserAvatar: () => null }))
+vi.mock('app/Custom/ui/atoms/UserAvatar', () => ({ UserAvatar: () => null }))
 
 afterEach(cleanup)
 

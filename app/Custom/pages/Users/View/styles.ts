@@ -13,8 +13,8 @@ export const UsersViewFiltersFormStyled = styled(Form)`
     display: contents;
 
     input {
-      flex: 1;
-      height: 100%;
+      flex: 1 1 220px;
+      min-width: 0;
     }
   }
 `

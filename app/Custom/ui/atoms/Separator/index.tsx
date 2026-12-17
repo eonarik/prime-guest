@@ -1,0 +1,1 @@
+export { SeparatorStyled } from './styles'

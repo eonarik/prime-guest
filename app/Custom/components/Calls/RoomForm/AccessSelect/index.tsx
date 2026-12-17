@@ -7,8 +7,8 @@ interface AccessSelectProps {
 }
 import type * as React from 'react'
 import { useCallback } from 'react'
-import { Select } from '../../../controls/Select'
-import type { ControlOption } from '../../../controls/ListBox/interfaces'
+import { Select } from '../../../../ui/atoms/Select'
+import type { ControlOption } from '../../../../ui/atoms/ListBox/interfaces'
 
 const options: ControlOption[] = [
   { id: 'everyone', text: 'Всем по ссылке' },

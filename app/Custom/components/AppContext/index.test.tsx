@@ -12,7 +12,7 @@ import { useApollo } from 'app/gql/apolloClient'
 import { UserStatusEnum } from 'app/gql/generated'
 import { AppContextProvider } from './index'
 import { useAppContext } from 'app/Custom/components/AppContext'
-import { App } from '../pages/_App'
+import { App } from '../AppShell'
 
 vi.mock('app/gql/apolloClient', () => ({ useApollo: vi.fn() }))
 afterEach(cleanup)

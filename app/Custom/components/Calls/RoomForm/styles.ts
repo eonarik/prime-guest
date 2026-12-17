@@ -1,6 +1,6 @@
 import { styled } from '@linaria/react'
-import { FormStyled } from '../../Form/styles'
-import { SelectTriggerStyled } from '../../controls/Select/styles'
+import { FormStyled } from '../../../ui/atoms/Form'
+import { SelectTriggerStyled } from '../../../ui/atoms/Select/styles'
 import { theme } from 'app/Custom/theme'
 
 export const CallRoomFormStyled = styled(FormStyled)`

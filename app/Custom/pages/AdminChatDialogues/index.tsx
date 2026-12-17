@@ -1,6 +1,7 @@
 import type React from 'react'
 import { Link } from 'react-router'
 import { useAppContext } from 'app/Custom/components/AppContext'
+import { AdminNav } from 'app/Custom/ui/molecules/AdminNav'
 import { DialogueList } from './DialogueList'
 import { AdminChatDialoguesStyled } from './styles'
 
@@ -13,10 +14,7 @@ export const AdminChatDialoguesPage: React.FC = () => {
         <p role="status">Проверка доступа…</p>
       ) : user?.sudo === true ? (
         <>
-          <nav aria-label="Навигация по админке">
-            <Link to="/admin-panel">Админка</Link>
-            <Link to="/admin-panel/chat/messages">Сообщения чата</Link>
-          </nav>
+          <AdminNav />
           <DialogueList />
         </>
       ) : (

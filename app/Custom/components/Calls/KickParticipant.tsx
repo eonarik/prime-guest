@@ -3,7 +3,7 @@ import { useCallNotifications } from './hooks/useCallNotifications'
 import type * as React from 'react'
 import { useCallback } from 'react'
 import { useAppContext } from '../AppContext'
-import { Button } from '../Button'
+import { Button } from '../../ui/atoms/Button'
 
 export const KickCallParticipant: React.FC<{
   roomId: string

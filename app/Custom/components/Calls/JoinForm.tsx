@@ -1,5 +1,5 @@
 import { useCallNotifications } from './hooks/useCallNotifications'
-import { TextField } from '../controls/TextField'
+import { TextField } from '../../ui/atoms/TextField'
 import { useCallback } from 'react'
 import type * as React from 'react'
 import { useEffect, useId } from 'react'
@@ -12,8 +12,8 @@ import {
   type ControllerProps,
 } from 'react-hook-form'
 import { type JoinCallRoomMutationVariables } from 'app/gql/generated'
-import { Button } from '../Button'
-import { FormStyled } from '../Form/styles'
+import { Button } from '../../ui/atoms/Button'
+import { FormStyled } from '../../ui/atoms/Form'
 
 type FormData = JoinCallRoomMutationVariables['data']
 const schema: yup.ObjectSchema<FormData> = yup.object({

@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState, useCallback } from 'react'
 import { Markdown } from '../Markdown'
-import { Image } from '../Image'
-import { Button } from '../Button'
+import { Image } from '../../ui/atoms/Image'
+import { Button } from '../../ui/atoms/Button'
 import { FileViewStyled } from './styles'
 import { FileFragment, MeQuery, useUpdateFileMutation } from 'app/gql/generated'
 const Editor = lazy(() =>

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import type { KbConceptFragment } from 'app/gql/generated'
 import { CustomLayoutSectionStyled } from '../../Layout/styles'
 import { Markdown } from '../Markdown'
-import { ConceptGallery } from '../Gallery'
+import { ConceptGallery } from '../../ui/molecules/Gallery'
 import {
   ConceptPageStyled,
   ConceptHeadingStyled,

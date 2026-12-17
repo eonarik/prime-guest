@@ -4,13 +4,6 @@ import { theme } from 'app/Custom/theme'
 export const AdminChatMessagesStyled = styled.section`
   display: contents;
 
-  nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin: 16px 0;
-  }
   .message-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

@@ -5,7 +5,7 @@ import {
   type ConceptsConnectionQuery,
   type ConceptsConnectionQueryVariables,
 } from '../../../gql/generated'
-import { getInitialProps } from '../../components/pages/_App/getInitialProps.server'
+import { loadAppShellProps } from '../../components/AppShell/loadAppShell.server'
 import { getListVariables, type ConceptListKind } from './queryVariables'
 
 export function createListLoader(kind: ConceptListKind) {
@@ -23,7 +23,7 @@ export function createListLoader(kind: ConceptListKind) {
     ) {
       throw new Response('Страница не найдена', { status: 404 })
     }
-    const props = await getInitialProps(context, async (client) => {
+    const props = await loadAppShellProps(context, async (client) => {
       try {
         const result = await client.query({
           query: ConceptsConnectionDocument as unknown as TypedDocumentNode<

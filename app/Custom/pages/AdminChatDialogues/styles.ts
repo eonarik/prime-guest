@@ -4,13 +4,6 @@ import { theme } from 'app/Custom/theme'
 export const AdminChatDialoguesStyled = styled.section`
   display: contents;
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin: 16px 0;
-  }
-
   .dialogue-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

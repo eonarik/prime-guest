@@ -1,5 +1,5 @@
 import { MemoryRouter } from 'react-router'
-import { App } from 'app/Custom/components/pages/_App'
+import { App } from 'app/Custom/components/AppShell'
 import { useState, useCallback } from 'react'
 import { Meta, StoryObj } from '@storybook/react-vite'
 import { MarkdownEditor as Component } from './index'

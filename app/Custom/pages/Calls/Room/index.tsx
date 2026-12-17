@@ -16,7 +16,7 @@ import { ActiveCall } from 'app/Custom/components/Calls/ActiveCall'
 import { JoinCallForm } from 'app/Custom/components/Calls/JoinForm'
 import { CallRoomForm } from 'app/Custom/components/Calls/RoomForm'
 import { CallInvitation } from 'app/Custom/components/Calls/Invitation'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { CallSessionJournal } from './CallSessionJournal'
 const CallRoomView: React.FC<{ id: string }> = ({ id }) => {
   const { user, userLoading, calls } = useAppContext() ?? {}

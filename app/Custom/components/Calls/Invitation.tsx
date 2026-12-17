@@ -2,7 +2,7 @@ import { useCallNotifications } from './hooks/useCallNotifications'
 import { useCallback } from 'react'
 import type * as React from 'react'
 import { useEffect, useState } from 'react'
-import { Button } from '../Button'
+import { Button } from '../../ui/atoms/Button'
 export const CallInvitation: React.FC<{
   roomId: string
   code: string

@@ -4,7 +4,7 @@ import {
   GetReferrerTokenStyled,
   GetReferrerTokenTextStyled,
 } from './styles'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import { useCreateReferrerTokenMutation } from 'app/gql/generated'
 import { useSnackbar } from 'app/Custom/hooks/useSnackbar'
 import { useCopy } from 'app/Custom/hooks/useCopy'

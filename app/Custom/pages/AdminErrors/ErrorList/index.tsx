@@ -1,6 +1,6 @@
-import { Select } from 'app/Custom/components/controls/Select'
+import { Select } from 'app/Custom/ui/atoms/Select'
 import React, { useCallback, useState } from 'react'
-import { Button } from 'app/Custom/components/Button'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import {
   PageErrorSort,
   PageErrorStatus,

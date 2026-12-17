@@ -1,4 +1,4 @@
-import { TextField } from 'app/Custom/components/controls/TextField'
+import { TextField } from 'app/Custom/ui/atoms/TextField'
 import React, {
   lazy,
   Suspense,
@@ -9,8 +9,8 @@ import React, {
 } from 'react'
 import { UserFragment, useUpdateCurrentUserMutation } from 'app/gql/generated'
 import { useSnackbar } from 'app/Custom/hooks/useSnackbar'
-import { UserAvatar } from 'app/Custom/components/UserAvatar'
-import { Button } from 'app/Custom/components/Button'
+import { UserAvatar } from 'app/Custom/ui/atoms/UserAvatar'
+import { Button } from 'app/Custom/ui/atoms/Button'
 import {
   FileUploader,
   type FileUploaderProps,
@@ -93,7 +93,7 @@ export const UserEditForm: React.FC<{
       <fieldset disabled={loading}>
         <label htmlFor={`${id}-username`}>
           Логин
-          <input
+          <TextField
             id={`${id}-username`}
             name="username"
             defaultValue={user.username ?? ''}
@@ -102,7 +102,7 @@ export const UserEditForm: React.FC<{
         </label>
         <label htmlFor={`${id}-email`}>
           Email
-          <input
+          <TextField
             id={`${id}-email`}
             name="email"
             type="email"
@@ -121,7 +121,7 @@ export const UserEditForm: React.FC<{
         </label>
         <label htmlFor={`${id}-fullname`}>
           Полное имя
-          <input
+          <TextField
             id={`${id}-fullname`}
             name="fullname"
             defaultValue={user.fullname ?? ''}
