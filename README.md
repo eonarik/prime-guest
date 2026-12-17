@@ -151,6 +151,7 @@ docker/               # демо, разработка и производств
 - Сценарий демо — `../docs/DEMO_SCRIPT.md`.
 - Ручные и e2e-сценарии — `../docs/HUMAN_TESTS.md`, `../docs/SCENARIOS.md`.
 - Презентация — `docs/prime-guest/PRESENTATION.md`.
+- Прод и деплой — `docs/DEPLOYMENT.md` (сервер, nginx, GitHub Actions, TLS).
 
 ## База данных
 
