@@ -70,6 +70,19 @@ ssh root@141.133.184.169 'nginx -t && systemctl reload nginx'
 4. Проверить автопродление: `certbot renew --dry-run`.
 5. Убедиться, что `www` редиректит на apex, чат открывается по wss.
 
+### Автовыпуск сертификата (уже на сервере)
+
+Пока DNS не делегирован, certbot запускать бессмысленно. На сервере стоит
+`prime-guest-tls.timer` (каждые 3 минуты): скрипт `/usr/local/bin/prime-guest-tls.sh`
+проверяет, что `prime-guest.ru` резолвится в `141.133.184.169`, и только тогда
+выпускает сертификат через `certbot --nginx --redirect` и отключает таймер.
+
+Проверка:
+
+```bash
+ssh root@141.133.184.169 'systemctl list-timers prime-guest-tls --no-pager; ls /etc/letsencrypt/live'
+```
+
 ## 5. Целевой поток GitHub Actions
 
 Workflow: `.github/workflows/deploy.yml`. Триггер — push в `main` или ручной запуск.
